@@ -1,0 +1,2809 @@
+<!doctype html>\n<html lang="en">
+
+<head>
+    <!--
+    Cosmic Experience - Single-file ultra-futuristic cinematic site
+    Author: Generated via GPT
+    Purpose: Multi-"page" single HTML with audio-reactive visuals, downloadable package,
+             and user documentation included.
+  -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IM AI — Cinematic Cosmic Experience</title>
+
+    <style>
+        /* ====
+       CORE THEME + LAYOUT
+       Ultra-futuristic neon + glass + depth
+       ==== */
+        :root {
+            --bg: #02030a;
+            --glass: rgba(255, 255, 255, 0.04);
+            --neon: #00ff9c;
+            --neon-2: #6effff;
+            --accent: #ff3dcb;
+            --muted: #9aa5b1;
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --blur: 12px;
+            --max-width: 1300px;
+            --ui-z: 999;
+            --nav-orb-size: 76px;
+            --radial-radius: 140px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: radial-gradient(1200px 700px at 10% 10%, rgba(0, 60, 80, 0.06), transparent), linear-gradient(180deg, #02030a 0%, #030214 60%);
+            color: #e7f7ff;
+            font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--neon-2);
+            text-decoration: none;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header.topbar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 22px;
+            position: fixed;
+            top: 12px;
+            left: 0;
+            right: 0;
+            z-index: var(--ui-z);
+            pointer-events: auto;
+        }
+
+        .project-id {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--glass-border);
+            padding: 8px 14px;
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+        }
+
+        .project-id .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00ff9c, #6effff);
+            box-shadow: 0 6px 24px rgba(0, 255, 156, 0.08), inset 0 -8px 18px rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #021;
+        }
+
+        .meta {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ----
+           FUTURISTIC RADIAL NAV
+           ---- */
+        .nav-orb {
+            position: fixed;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 950;
+            width: var(--nav-orb-size);
+            height: var(--nav-orb-size);
+            display: grid;
+            place-items: center;
+            pointer-events: auto;
+        }
+
+        .orb-btn {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.15));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 8px 30px rgba(0, 255, 156, 0.06), 0 2px 8px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform .18s ease, box-shadow .18s ease;
+            backdrop-filter: blur(6px) saturate(1.2);
+        }
+
+        .orb-btn:active {
+            transform: scale(.98);
+        }
+
+        .orb-core {
+            font-weight: 900;
+            color: #021;
+            background: linear-gradient(90deg, var(--neon), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 14px;
+        }
+
+        /* subtle pulsing aura */
+        .orb-btn::before {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 255, 156, 0.06), transparent 35%);
+            filter: blur(8px);
+            opacity: 0.9;
+            transition: opacity .18s;
+            pointer-events: none;
+        }
+
+        .nav-orb.open .orb-btn::before {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        .radial-menu {
+            pointer-events: none;
+            position: absolute;
+            right: calc(var(--nav-orb-size) * 0.5 - var(--radial-radius));
+            top: calc(50% - var(--radial-radius));
+            width: calc(var(--radial-radius) * 2);
+            height: calc(var(--radial-radius) * 2);
+            transform-origin: center center;
+            transform: scale(0);
+            transition: transform .28s cubic-bezier(.2, .9, .2, 1);
+            display: block;
+            z-index: 940;
+        }
+
+        .nav-orb.open .radial-menu {
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .radial-item {
+            --size: 52px;
+            position: absolute;
+            left: calc(50% - var(--size)/2);
+            top: calc(50% - var(--size)/2);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            color: var(--neon-2);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+            transform: translate(0, 0);
+            transition: transform .36s cubic-bezier(.2, .9, .2, 1), opacity .18s;
+            text-align: center;
+            font-weight: 700;
+            font-size: 11px;
+            pointer-events: auto;
+            backdrop-filter: blur(6px);
+        }
+
+        .radial-item span {
+            display: none;
+            /* keep labels hidden to preserve orb look; label shows on hover */
+        }
+
+        /* reveal label on hover (desktop) */
+        .radial-item::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(2, 4, 10, 0.9);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity .12s, transform .12s;
+            pointer-events: none;
+        }
+
+        .radial-item:hover::after,
+        .radial-item:focus::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-4px);
+        }
+
+        .radial-item.active {
+            background: linear-gradient(90deg, rgba(0, 255, 156, 0.12), rgba(110, 255, 255, 0.06));
+            box-shadow: 0 10px 36px rgba(0, 255, 156, 0.06), inset 0 -6px 18px rgba(255, 255, 255, 0.02);
+            color: var(--neon);
+        }
+
+        /* Hide the legacy vertical nav on small screens and desktops (we removed nav.side) */
+        @media (max-width:980px) {
+            .nav-orb {
+                right: 16px;
+                top: auto;
+                bottom: 84px;
+                transform: none;
+            }
+
+            .radial-item::after {
+                font-size: 12px;
+            }
+        }
+
+        /* Main view: each scene is full viewport */
+        main.view {
+            width: 100%;
+            max-width: var(--max-width);
+            margin-top: 74px;
+            margin-bottom: 78px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section.scene {
+            min-height: calc(100vh - 170px);
+            margin: 60px auto;
+            border-radius: 18px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: stretch;
+            background: linear-gradient(180deg, rgba(5, 10, 20, 0.6), rgba(2, 3, 10, 0.65));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 22px;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* For smaller screens collapse */
+        @media (max-width:980px) {
+            section.scene {
+                grid-template-columns: 1fr;
+                padding: 14px;
+                margin: 28px 14px;
+            }
+        }
+
+        /* Left cinematic canvas area */
+        .stage {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            min-height: 520px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.15), rgba(3, 6, 18, 0.7));
+            box-shadow: inset 0 0 80px rgba(0, 255, 156, 0.02);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stage .title-card {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .title-card h1 {
+            font-size: 24px;
+            letter-spacing: 0.6px;
+            margin: 0;
+            color: transparent;
+            background: linear-gradient(90deg, var(--neon), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .title-card .scene-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Canvas full cover */
+        canvas.stage-canvas {
+            flex: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Right column: info / controls */
+        aside.panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-height: 520px;
+        }
+
+        .panel h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--neon-2);
+        }
+
+        .panel .block {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            color: var(--muted);
+        }
+
+        /* CTA buttons */
+        .cta {
+            display: inline-flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            color: var(--neon-2);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            transition: transform .14s ease, box-shadow .14s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px rgba(110, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border-color: rgba(110, 255, 255, 0.14);
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(.998);
+        }
+
+        .btn.alt {
+            background: linear-gradient(90deg, #07121a, #031019);
+            color: var(--accent);
+            border: 1px solid rgba(255, 61, 203, 0.12);
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 22px;
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            z-index: var(--ui-z);
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand .mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #00ff9c, #ff3dcb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #021;
+            font-weight: 800;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Subtle floating glyphs (ultra-futuristic flair) */
+        .glyphs {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glyph {
+            position: absolute;
+            transform-origin: center;
+            opacity: .06;
+            mix-blend-mode: screen;
+        }
+
+        /* Behind-the-shot popup */
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(.98);
+            z-index: 1200;
+            min-width: 320px;
+            max-width: 900px;
+            background: linear-gradient(180deg, rgba(5, 8, 12, 0.98), rgba(3, 3, 6, 0.94));
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+            display: none;
+        }
+
+        .popup.open {
+            display: block;
+            animation: popupIn .22s ease forwards;
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* User docs / credits roll style */
+        .text-roll {
+            max-height: 240px;
+            overflow: auto;
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--muted);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            padding: 12px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        /* Micro-animations for comedic inserts */
+        .gif-sim {
+            width: 100%;
+            height: 140px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #0b0e14, #061426);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .loop-throw {
+            animation: throw 1.2s steps(4, end) infinite;
+        }
+
+        @keyframes throw {
+            0% {
+                transform: translateY(0) rotate(0deg)
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(-6deg)
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app" id="appRoot">
+
+        <!-- Floating glyphs for depth & uniqueness -->
+        <div class="glyphs" aria-hidden="true">
+            <svg class="glyph" style="left:8%; top:12%; width:260px; height:260px; opacity:.06" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#00ff9c"></stop>
+                    <stop offset="1" stop-color="#6effff"></stop>
+                    </linearGradient>
+                </defs>
+                <g stroke="url(#g1)" stroke-width="1.6" fill="none">
+                    <path d="M20 100 Q60 10 100 100 T180 100"></path>
+                </g>
+            </svg>
+            <svg class="glyph" style="right:6%; bottom:22%; width:360px; height:360px; opacity:.04" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="64" stroke="#ff3dcb" stroke-width="1.2" fill="none"></circle>
+            </svg>
+        </div>
+
+        <!-- Header: Project name, dynamic date/time -->
+        <header class="topbar" role="banner">
+            <div class="project-id" aria-hidden="false">
+                <div class="logo">IM</div>
+                <div>
+                    <div style="font-weight:800">IM AI — Cosmic Experience</div>
+                    <div style="font-size:12px;color:var(--muted)">The First Genre Invented Off-Planet</div>
+                </div>
+            </div>
+
+            <div class="meta" aria-hidden="false">
+                <div id="datetimeDisplay" title="Local Date &amp; Time">10/27/2025, 1:47:21 AM</div>
+                <div id="audioStatus" style="color:var(--muted); font-size:13px;">Audio: off</div>
+            </div>
+        </header>
+
+        <!-- Futuristic radial navigation orb -->
+        <div class="nav-orb" id="navOrb" aria-label="Futuristic Navigation">
+            <button class="orb-btn" id="orbBtn" aria-expanded="false" aria-controls="radialMenu" aria-label="Open navigation" tabindex="0">
+                <span class="orb-core">IM</span>
+            </button>
+
+            <div class="radial-menu" id="radialMenu" role="menu" aria-hidden="true">
+                <a role="menuitem" class="radial-item" href="#home" data-label="Launch Deck" tabindex="0" title="Launch Deck" style="transform: rotate(-90deg) translate(140px) rotate(90deg);"> <span>Launch</span></a>
+                <a role="menuitem" class="radial-item" href="#scene1" data-label="The Calm Before the Signal" tabindex="0" title="The Calm Before the Signal" style="transform: rotate(-54deg) translate(140px) rotate(54deg);"> <span>1</span></a>
+                <a role="menuitem" class="radial-item" href="#scene2" data-label="The Pull-Over" tabindex="0" title="The Pull-Over" style="transform: rotate(-18deg) translate(140px) rotate(18deg);"> <span>2</span></a>
+                <a role="menuitem" class="radial-item" href="#scene3" data-label="The Interrogation Chamber" tabindex="0" title="The Interrogation Chamber" style="transform: rotate(18deg) translate(140px) rotate(-18deg);"> <span>3</span></a>
+                <a role="menuitem" class="radial-item" href="#scene4" data-label="The Cosmic Rebellion" tabindex="0" title="The Cosmic Rebellion" style="transform: rotate(54deg) translate(140px) rotate(-54deg);"> <span>4</span></a>
+                <a role="menuitem" class="radial-item" href="#scene5" data-label="The Ascension" tabindex="0" title="The Ascension" style="transform: rotate(90deg) translate(140px) rotate(-90deg);"> <span>5</span></a>
+                <a role="menuitem" class="radial-item" href="#scene6" data-label="Credits / After-Gag" tabindex="0" title="Credits / After-Gag" style="transform: rotate(126deg) translate(140px) rotate(-126deg);"> <span>6</span></a>
+                <a role="menuitem" class="radial-item active" href="#about" data-label="Meet the Crew" tabindex="0" title="Meet the Crew" style="transform: rotate(162deg) translate(140px) rotate(-162deg);"> <span>A</span></a>
+                <a role="menuitem" class="radial-item" href="#shop" data-label="Merch Drop" tabindex="0" title="Merch Drop" style="transform: rotate(198deg) translate(140px) rotate(-198deg);"> <span>S</span></a>
+                <a role="menuitem" class="radial-item" href="#behind" data-label="Behind the Beat" tabindex="0" title="Behind the Beat" style="transform: rotate(234deg) translate(140px) rotate(-234deg);"> <span>B</span></a>
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <main class="view" role="main">
+
+            <!-- HOME / Launch Deck -->
+            <section id="home" class="scene" data-scene="home" aria-labelledby="title-home" tabindex="-1">
+                <!-- Stage (canvas-driven video-teaser loop simulated) -->
+                <div class="stage" aria-hidden="false">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-home">LAUNCH DECK</h1>
+                    <div class="scene-name">Trailer • Autoplay teaser loop (canvas)</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                    <div class="cta">
+                    <button class="btn" id="enterBtn" tabindex="0">Enter the Experience</button>
+                    <button class="btn alt" id="trailerBtn" tabindex="0">Watch the Trailer</button>
+                    <button class="btn" id="behindBtn" tabindex="0">Behind the Beat</button>
+                    </div>
+                    </div>
+                    </div>
+                    <!-- Canvas simulating a looping teaser (procedural visuals) -->
+                    <canvas class="stage-canvas" id="canvasHome" data-mode="home" width="1156" height="601"></canvas>
+                </div>
+
+                <!-- Right panel: info -->
+                <aside class="panel" aria-labelledby="panel-home-title">
+                    <h3 id="panel-home-title">Launch Brief</h3>
+                    <div class="block">
+                    <strong>Slogan:</strong><br> “The First Genre Invented Off-Planet”
+                    </div>
+                    <div class="block">
+                    <strong>Trailer:</strong><br> Canvas-generated loop — pulse-reactive to the audio engine.
+                    </div>
+                    <div class="block">
+                    <strong>Controls</strong><br>
+                    - Use the "Enter the Experience" button to start audio and visuals.<br>
+                    - Use the holographic orb at the right to jump between scenes with a futuristic radial nav.
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Scene 1: The Calm Before the Signal -->
+            <section id="scene1" class="scene" data-scene="scene1" aria-labelledby="title-scene1">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene1">THE CALM BEFORE THE SIGNAL</h1>
+                    <div class="scene-name">Slow heartbeat bass • Neon Cart Barn</div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                    <div class="cta">
+                    <button class="btn" data-play-scene="scene1" tabindex="0">Play Scene Audio</button>
+                    <button class="btn alt" data-snap="signal" tabindex="0">Trigger Sky Flash</button>
+                    </div>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas1" data-mode="scene1" width="1156" height="601"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Key Visuals</h3>
+                    <div class="block">
+                    <div style="font-weight:700; margin-bottom:6px;">Floating drone path</div>
+                    <div class="gif-sim loop-throw">Drone path loop (simulated)</div>
+                    <small class="text-muted">Hover or scroll to reveal: DOC 911 polishing cart.</small>
+                    </div>
+
+                    <div class="block">
+                    <div style="font-weight:700">Interactive Cue</div>
+                    <div class="text-roll">
+                    Scroll → ambient sounds rise → bass hit triggers sky flash. Use the "Trigger Sky Flash" button to emulate.
+                    </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Scene 2: The Pull-Over -->
+            <section id="scene2" class="scene" data-scene="scene2" aria-labelledby="title-scene2">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene2">THE PULL-OVER</h1>
+                    <div class="scene-name">Snare + Hook • Sirens &amp; strobe</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" data-play-scene="scene2" tabindex="0">Play Scene Audio</button>
+                    <button class="btn" id="strobeToggle" tabindex="0">Toggle Strobe</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas2" data-mode="scene2" width="1156" height="700"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Sections</h3>
+                    <div class="block">
+                    1. UFO Squad Cars Descend — hover cards simulate 3D models.<br>
+                    2. Freestyle Faceoff — animated loop of DOC 911.<br>
+                    3. Comedy Moment — Alien cop eating donut in zero G.
+                    </div>
+
+                    <div class="block">
+                    <div style="font-weight:700">Lighting</div>
+                    Scroll to alternate red/blue strobe. Intensity adjustable via slider:
+                    <div style="margin-top:8px;">
+                    <input id="strobeIntensity" type="range" min="0" max="1" step="0.05" value="0.6">
+                    </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Scene 3: The Interrogation Chamber -->
+            <section id="scene3" class="scene" data-scene="scene3" aria-labelledby="title-scene3">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene3">THE INTERROGATION CHAMBER</h1>
+                    <div class="scene-name">360° orbit • Gavel thump</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" data-play-scene="scene3" tabindex="0">Play Scene Audio</button>
+                    <button class="btn" id="orbitToggle" tabindex="0">Orbit: ON</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas3" data-mode="scene3" width="1156" height="700"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Core Features</h3>
+                    <div class="block">
+                    - Interactive courtroom orbit — hold mouse drag or scroll to rotate view.<br>
+                    - Cuffs melt as you progress (scroll-synced).
+                    </div>
+
+                    <div class="block">
+                    <div style="font-weight:700">Comedic Inserts</div>
+                    Frankie mowing imaginary grass • Tim labeling cables: “gravity”, “oxygen”, “drama”.
+                    </div>
+                    <div class="block">
+                    <div style="font-weight:700">Cuff Melt Progress</div>
+                    <div id="cuffMeltBar" style="margin-top:8px; height:8px; border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden;">
+                        <div id="cuffMeltFill" style="height:100%; width:0%; background:linear-gradient(90deg,#00dcff,#00ff9c); transition:width 0.2s;"></div>
+                    </div>
+                    <div id="cuffMeltLabel" style="font-size:12px; margin-top:4px; color:var(--neon-2);">Scroll to melt cuffs…</div>
+                    </div>
+
+                </aside>
+            </section>
+
+            <!-- Scene 4: The Cosmic Rebellion -->
+            <section id="scene4" class="scene" data-scene="scene4" aria-labelledby="title-scene4">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene4">THE COSMIC REBELLION</h1>
+                    <div class="scene-name">Bass shocks • Asteroids in lyric-shaped paths</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" data-play-scene="scene4" tabindex="0">Play Scene Audio</button>
+                    <button class="btn" id="lyricToggle" tabindex="0">Lyrics: ON</button>
+                    <button class="btn alt" id="rippleBtn" tabindex="0">⚡ Bass Ripple</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas4" data-mode="scene4" width="1156" height="700"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Interactive Blocks</h3>
+                    <div class="block">
+                                            <div style="font-weight:700; margin-bottom:6px;">🎸 Electric Guitar</div>
+                        Hover over the guitar on the left side of the canvas — strings vibrate and frets morph in real time.
+                    </div>
+                    <div class="block">
+                        <div style="font-weight:700; margin-bottom:6px;">⚡ Bass Ripple</div>
+                        Click anywhere on the canvas or press "⚡ Bass Ripple" to detonate a shockwave that scatters debris outward.
+                        <div style="margin-top:10px; display:flex; align-items:center; gap:10px;">
+                            <span style="color:var(--muted); font-size:12px;">Ripples fired:</span>
+                            <span id="rippleCount" style="font-weight:800; color:var(--accent); font-size:18px;">0</span>
+                        </div>
+                    </div>
+                    <div class="block">
+                        <div style="font-weight:700; margin-bottom:4px;">Lyric Debris</div>
+                        <div id="lyricStatus" style="font-size:13px; color:var(--neon);">● Lyrics ON — words orbit as asteroids</div>
+                        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Toggle with the "Lyrics" button above.</div>
+                    </div>
+                    <div class="block">
+                    <div style="font-weight:700">Symbolism</div>
+                    “Sound over system. Rhythm over rule.”
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Scene 5: The Ascension -->
+            <section id="scene5" class="scene" data-scene="scene5" aria-labelledby="title-scene5" tabindex="-1">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene5">THE ASCENSION</h1>
+                    <div class="scene-name">Holographic clones • IM AI moment</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" data-play-scene="scene5" tabindex="0">Play Scene Audio</button>
+                    <button class="btn alt" id="finalFlash" tabindex="0">Final Moment</button>
+                    <button class="btn" id="cloneRevealBtn" tabindex="0">Reveal All Clones</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas5" data-mode="scene5" width="1156" height="700"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Main Elements</h3>
+                    <div class="block">
+                    Holographic DOC 911 clones that rap on scroll — languages: Spanish, Japanese, Binary, Sign, Morse.
+                    </div>
+                    <div class="block">
+                        <div style="font-weight:700; margin-bottom:6px;">Clone Ascension Progress</div>
+                        <div id="cloneProgressBar" style="height:8px; border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden; margin-bottom:6px;">
+                            <div id="cloneProgressFill" style="height:100%; width:0%; background:linear-gradient(90deg,#00ff9c,#6effff); transition:width 0.2s;"></div>
+                        </div>
+                        <div id="cloneLang" style="font-size:12px; color:var(--neon-2);">Scroll to begin ascension…</div>
+                    </div>
+                    <div class="block">
+                    Final Moment: Face dissolves → "IM AI" appears with glitch → fade to black.<br>
+                    <span style="font-size:12px; color:var(--muted);">Use the "Final Moment" button to trigger the IM AI glitch sequence.</span>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Scene 6: Credits / After-Gag -->
+            <section id="scene6" class="scene" data-scene="scene6" aria-labelledby="title-scene6">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-scene6">CREDITS / AFTER-GAG</h1>
+                    <div class="scene-name">Credits roll • Easter eggs</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" id="creditsRoll" tabindex="0">Show Credits Roll</button>
+                    <button class="btn" id="huntEggs" tabindex="0">Hunt Hidden Track</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvas6" data-mode="scene6" width="1156" height="700"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>Credits</h3>
+                    <div class="text-roll block">
+                    DOC 911 — Main • DJ Whitebread — Beats • Frankie — Gags • Tim — Rigs • FX Artists • Crew...
+                    <br><br>Bonus: Unlock Hidden Track by clicking all little alien icons across scenes (Easter egg).
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Bonus: About -->
+            <section id="about" class="scene" data-scene="about" aria-labelledby="title-about" tabindex="-1">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-about">MEET THE CREW</h1>
+                    <div class="scene-name">Bios • Timeline • Lore</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" id="downloadHtml" tabindex="0">Download Experience (HTML)</button>
+                    <button class="btn" id="downloadShot" tabindex="0">Download Shot Chart (TXT)</button>
+                    </div>
+                    </div>
+
+                    <canvas class="stage-canvas" id="canvasAbout" data-mode="about" width="1156" height="601"></canvas>
+
+                </div>
+
+                <aside class="panel">
+                    <h3>About &amp; Bios</h3>
+                    <div class="block">
+                    <strong>DOC 911</strong><br>Interplanetary cart-rider turned rhythm prophet.
+                    </div>
+                    <div class="block">
+                    <strong>DJ Whitebread</strong><br>Architect of low-frequency judicial percussion.
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Bonus: Shop -->
+            <section id="shop" class="scene" data-scene="shop" aria-labelledby="title-shop">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-shop">MERCH DROP</h1>
+                    <div class="scene-name">Holographic Hoodies • Snapbacks • Frankie Edition</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" tabindex="0">Open Shop (placeholder)</button>
+                    </div>
+                    </div>
+                    <canvas class="stage-canvas" id="canvasShop" data-mode="shop" width="1156" height="700"></canvas>
+                </div>
+
+                <aside class="panel">
+                    <h3>Featured</h3>
+                    <div class="block">
+                    IM AI holographic hoodie (visual demo only). Add to cart in a future iteration.
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Bonus: Behind the Beat -->
+            <section id="behind" class="scene" data-scene="behind" aria-labelledby="title-behind">
+                <div class="stage">
+                    <div class="title-card">
+                    <div>
+                    <h1 id="title-behind">BEHIND THE BEAT</h1>
+                    <div class="scene-name">Storyboard • Tech breakdown • Cue maps</div>
+                    </div>
+                    <div class="cta">
+                    <button class="btn" id="openShotChart" tabindex="0">Open Shot Chart</button>
+                    </div>
+                    </div>
+                    <canvas class="stage-canvas" id="canvasBehind" data-mode="behind" width="1156" height="700"></canvas>
+                </div>
+
+                <aside class="panel">
+                    <h3>Shot Chart + Cue Map</h3>
+                    <div class="block">
+                    <div class="text-roll">
+                    Downloadable PDF shot chart + cue map is provided as a simple TXT export from this demo.
+                    For full production PDFs, use the production pipeline (see docs).
+                    </div>
+                    </div>
+                </aside>
+            </section>
+
+        </main>
+
+        <!-- Footer with logo, copyright, and minimal branding -->
+        <footer role="contentinfo">
+            <div class="footer-inner">
+                <div class="brand">
+                    <div class="mark">IM</div>
+                    <div style="display:flex; flex-direction:column;">
+                    <div style="font-weight:800">IM AI • Cinematic Experience</div>
+                    <div class="copyright">© <span id="copyrightYear">2025</span> IM AI Productions — All rights reserved.</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <button class="btn" id="openDocs" tabindex="0">User Docs</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Behind-the-shot popup container -->
+        <div class="popup" id="popupShot" role="dialog" aria-hidden="true">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-weight:800">Shot Chart • Cue Map (Preview)</div>
+                <button class="btn" id="closePopup" tabindex="0">Close</button>
+            </div>
+            <div class="text-roll" id="popupContent" style="white-space: pre-wrap;">Shot Chart • Cue Map (Preview)
+
+                • Scene1: Drone path — slow 2-bar intro; sky flash on bass
+                • Scene2: Cars descend — snare-driven hook; strobe L/R
+                • Scene3: Court orbit — gavel thumps synchronize with camera cuts
+                • Scene4: Rebellion — debris carries lyric words; user taps ripple
+                • Scene5: Ascension — clone grid; IM AI final glitch
+                • Scene6: Credits — unlock hidden track by clicking all aliens</div>
+        </div>
+
+        <!-- User Documentation Modal -->
+        <div class="popup" id="userDocs" role="dialog" aria-hidden="true" style="max-width:760px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-weight:900; font-size:16px; color:var(--neon-2)">User Documentation</div>
+                <button class="btn" id="closeDocs" tabindex="0">Close</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div class="block">
+                    <strong>How to Use</strong>
+                    <ol>
+                    <li>Click "Enter the Experience" or Play any Scene to enable audio + visuals.</li>
+                    <li>Use the holographic orb (right) or scroll between scenes (hash navigation).</li>
+                    <li>Click interactive controls in right panels to trigger FX.</li>
+                    </ol>
+                </div>
+                <div class="block">
+                    <strong>Shortcuts</strong>
+                    <ul>
+                    <li><kbd>H</kbd> — Go Home</li>
+                    <li><kbd>1..6</kbd> — Jump to Scene 1..6</li>
+                    <li><kbd>D</kbd> — Download HTML package</li>
+                    </ul>
+                </div>
+                <div class="block" style="grid-column:1/3;">
+                    <strong>Tech Notes</strong>
+                    <p style="margin:0">All audio is generated via WebAudio (oscillators and noise), and visuals use Canvas + analyser data for beat sync. This approach avoids external assets and allows dynamic responsiveness. For production-ready releases, swap in high-quality stems and video loops via asset pipeline.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /****
+         * Cosmic Experience - JS Engine
+         * - Scene management (hash-based single-file multi-page)
+         * - WebAudio procedural scene audio (per-scene patterns)
+         * - Canvas procedural visuals (per-scene modes)
+         * - UI interactions: Play, download, popups, radial nav, etc.
+         ****/
+
+        // ----
+        // Utility & DOM refs
+        // ----
+        const audioStatusEl = document.getElementById('audioStatus');
+        const datetimeDisplay = document.getElementById('datetimeDisplay');
+        const copyrightYear = document.getElementById('copyrightYear');
+
+        // Fill copyright year
+        copyrightYear.textContent = new Date().getFullYear();
+
+        // Live updating date/time in header (updates every second)
+        function updateDateTime() {
+            const now = new Date();
+            datetimeDisplay.textContent = now.toLocaleString();
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // ----
+        // Hash navigation helpers
+        // ----
+        function showSceneByHash() {
+            // Scroll into view the target scene; fallback to #home
+            const hash = location.hash || '#home';
+            const el = document.querySelector(hash);
+            if (el) {
+                el.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                // update focus for accessibility
+                el.setAttribute('tabindex', '-1');
+                el.focus({
+                    preventScroll: true
+                });
+                // mark radial active
+                markRadialActive(hash);
+                // close radial if open (nice UX)
+                closeRadialMenu();
+            }
+        }
+        window.addEventListener('load', showSceneByHash, false);
+
+        // ----
+        // WebAudio: engine, patterns & scene players
+        // (unchanged from original — trimmed in this view for brevity)
+        // ----
+        let audioCtx = null;
+        let masterGain = null;
+        let analyser = null;
+        let globalPlaying = false;
+        const scenePlayers = {}; // store intervals/timeouts per scene
+
+        function initAudioOnGesture() {
+            if (audioCtx) return; // already initialized
+            audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.9;
+            masterGain.connect(audioCtx.destination);
+
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            analyser.connect(masterGain);
+
+            // Set audio status
+            audioStatusEl.textContent = 'Audio: ready (click Play)';
+        }
+
+        function playKick(time = audioCtx.currentTime, frequency = 60, gain = 1.0) {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(frequency, time);
+            g.gain.setValueAtTime(gain, time);
+            o.frequency.exponentialRampToValueAtTime(30, time + 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+            o.connect(g);
+            g.connect(analyser);
+            g.connect(masterGain);
+            o.start(time);
+            o.stop(time + 0.3);
+        }
+
+        function playSnare(time = audioCtx.currentTime, gainVal = 0.8) {
+            const bufferSize = audioCtx.sampleRate * 0.2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(gainVal, time);
+            g.gain.exponentialRampToValueAtTime(0.001, time + 0.15);
+            noise.connect(g);
+            g.connect(analyser);
+            g.connect(masterGain);
+            noise.start(time);
+            noise.stop(time + 0.18);
+        }
+
+        function playHat(time = audioCtx.currentTime, gainVal = 0.25) {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.value = 6000;
+            g.gain.setValueAtTime(gainVal, time);
+            g.gain.exponentialRampToValueAtTime(0.0001, time + 0.03);
+            o.connect(g);
+            g.connect(analyser);
+            g.connect(masterGain);
+            o.start(time);
+            o.stop(time + 0.05);
+        }
+
+        function startBassDrone() {
+            if (!audioCtx) return;
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.value = 36;
+            g.gain.value = 0.01;
+            o.connect(g);
+            g.connect(analyser);
+            g.connect(masterGain);
+            o.start();
+            return {
+                o,
+                g
+            };
+        }
+
+        function createSceneScheduler(sceneId) {
+            let intervalId = null;
+            let drone = null;
+
+            switch (sceneId) {
+                case 'scene1':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 50, 1.0);
+                    setTimeout(() => playKick(audioCtx.currentTime, 55, 0.8), 600);
+                    setTimeout(() => playSnare(audioCtx.currentTime, 0.42), 1100);
+                    }, 1600);
+                    break;
+                case 'scene2':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 60, 0.9);
+                    setTimeout(() => playSnare(audioCtx.currentTime, 0.9), 300);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.22), 450);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.2), 650);
+                    }, 1000);
+                    break;
+                case 'scene3':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 40, 1.1);
+                    setTimeout(() => playSnare(audioCtx.currentTime, 0.45), 900);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.18), 650);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.12), 720);
+                    }, 1800);
+                    break;
+                case 'scene4':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 48, 1.3);
+                    setTimeout(() => playKick(audioCtx.currentTime, 55, 1.0), 280);
+                    setTimeout(() => playSnare(audioCtx.currentTime, 0.8), 520);
+                    for (let i = 0; i < 3; i++) setTimeout(() => playHat(audioCtx.currentTime, 0.2), 220 + i * 80);
+                    }, 1200);
+                    break;
+                case 'scene5':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 44, 1.2);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.18), 400);
+                    setTimeout(() => playSnare(audioCtx.currentTime, 0.5), 700);
+                    }, 2000);
+                    break;
+                case 'scene6':
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {
+                    const t = audioCtx.currentTime;
+                    playKick(t, 60, 0.6);
+                    setTimeout(() => playHat(audioCtx.currentTime, 0.12), 360);
+                    }, 1500);
+                    break;
+                default:
+                    drone = startBassDrone();
+                    intervalId = setInterval(() => {}, 1000);
+            }
+
+            return function stopScheduled() {
+                if (intervalId) clearInterval(intervalId);
+                if (drone && drone.o) {
+                    try {
+                    drone.o.stop();
+                    } catch (e) {}
+                }
+            };
+        }
+
+        function playScene(sceneId) {
+            if (!audioCtx) initAudioOnGesture();
+            Object.keys(scenePlayers).forEach(k => {
+                if (scenePlayers[k] && typeof scenePlayers[k] === 'function') {
+                    scenePlayers[k]();
+                }
+                delete scenePlayers[k];
+            });
+            scenePlayers[sceneId] = createSceneScheduler(sceneId);
+            audioStatusEl.textContent = 'Audio: playing — ' + sceneId;
+            globalPlaying = true;
+        }
+
+        // Hook play scene buttons
+        // S2-3: Correct order — init first, then resume if suspended, then play
+        document.querySelectorAll('[data-play-scene]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = btn.getAttribute('data-play-scene');
+                if (!audioCtx) initAudioOnGesture();
+                if (audioCtx.state === 'suspended') {
+                    try { await audioCtx.resume(); } catch(err) { console.warn('AudioCtx resume failed', err); }
+                }
+                playScene(id);
+                btn.textContent = '▶ Playing…';
+                btn.style.color = 'var(--neon)';
+                setTimeout(() => {
+                    btn.textContent = 'Play Scene Audio';
+                    btn.style.color = '';
+                }, 2200);
+            });
+        });
+
+        // "Enter the Experience" CTA (start audio and jump to scene1)
+        document.getElementById('enterBtn').addEventListener('click', async () => {
+            initAudioOnGesture();
+            if (audioCtx.state === 'suspended') await audioCtx.resume();
+            playScene('scene1');
+            location.hash = '#scene1';
+        });
+
+        // Quick behind-beat and trailer buttons
+        document.getElementById('behindBtn').addEventListener('click', () => {
+            location.hash = '#behind';
+        });
+        document.getElementById('trailerBtn').addEventListener('click', () => {
+            document.getElementById('popupContent').textContent = 'The trailer is a procedural loop running live in the Launch Deck canvas above — powered by the WebAudio + Canvas engine.\n\nClick "Enter the Experience" to activate audio and start the full cinematic journey.';
+            document.getElementById('popupShot').classList.add('open');
+            document.getElementById('popupShot').setAttribute('aria-hidden', 'false');
+        });
+
+        // Simple controls: Trigger sky flash (emits a big kick + visual event)
+        document.querySelectorAll('[data-snap="signal"]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!audioCtx) initAudioOnGesture();
+                playKick(audioCtx.currentTime, 80, 1.8);
+                triggerVisualFlash('#canvas1');
+            });
+        });
+
+        // Strobe toggle & intensity
+        // S2-4: Add red glow visual feedback when strobe is ON
+        let strobeOn = false;
+        document.getElementById('strobeToggle').addEventListener('click', () => {
+            strobeOn = !strobeOn;
+            const btn = document.getElementById('strobeToggle');
+            if (strobeOn) {
+                btn.textContent = '🚨 Strobe: ON';
+                btn.style.color = '#ff4040';
+                btn.style.borderColor = 'rgba(255,60,60,0.4)';
+                btn.style.boxShadow = '0 0 14px rgba(255,40,40,0.35)';
+            } else {
+                btn.textContent = 'Toggle Strobe';
+                btn.style.color = '';
+                btn.style.borderColor = '';
+                btn.style.boxShadow = '';
+            }
+        });
+
+        // Orbit toggle (scene3) — starts ON to match button label
+        let orbitEnabled = true;
+        document.getElementById('orbitToggle').addEventListener('click', () => {
+            orbitEnabled = !orbitEnabled;
+            document.getElementById('orbitToggle').textContent = orbitEnabled ? 'Orbit: ON' : 'Orbit: OFF';
+        });
+
+        // Scene 3: mouse-drag orbit control
+        let scene3Drag = false;
+        let scene3DragLastX = 0;
+        let scene3ManualAngle = 0; // extra angle from drag
+        const canvas3El = document.getElementById('canvas3');
+        canvas3El.addEventListener('mousedown', (e) => { scene3Drag = true; scene3DragLastX = e.clientX; canvas3El.style.cursor = 'grabbing'; });
+        canvas3El.addEventListener('touchstart', (e) => { scene3Drag = true; scene3DragLastX = e.touches[0].clientX; }, { passive: true });
+        window.addEventListener('mouseup', () => { scene3Drag = false; canvas3El.style.cursor = 'grab'; });
+        window.addEventListener('touchend', () => { scene3Drag = false; });
+        window.addEventListener('mousemove', (e) => {
+            if (!scene3Drag) return;
+            const dx = e.clientX - scene3DragLastX;
+            scene3ManualAngle += dx * 0.008;
+            scene3DragLastX = e.clientX;
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (!scene3Drag) return;
+            const dx = e.touches[0].clientX - scene3DragLastX;
+            scene3ManualAngle += dx * 0.008;
+            scene3DragLastX = e.touches[0].clientX;
+        }, { passive: true });
+        canvas3El.style.cursor = 'grab';
+
+        // Scene 3: scroll-driven cuff melt (0 = solid, 1 = fully melted)
+        let scene3CuffMelt = 0;
+        const scene3Section = document.getElementById('scene3');
+        window.addEventListener('scroll', () => {
+            const rect = scene3Section.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, 1 - (rect.bottom / (window.innerHeight + rect.height))));
+            scene3CuffMelt = progress;
+            // Update progress bar in panel
+            const fill = document.getElementById('cuffMeltFill');
+            const label = document.getElementById('cuffMeltLabel');
+            if (fill) fill.style.width = (progress * 100).toFixed(1) + '%';
+            if (label) {
+                if (progress < 0.05) label.textContent = 'Scroll to melt cuffs…';
+                else if (progress < 0.5) label.textContent = `Melting… ${(progress*100).toFixed(0)}%`;
+                else if (progress < 0.95) label.textContent = `⛓ Dripping… ${(progress*100).toFixed(0)}%`;
+                else label.textContent = '🔓 CUFFS GONE — FREE!';
+            }
+        }, { passive: true });
+
+        // Scene 5: scroll-driven clone ascension progress (0 = none, 1 = all 6 clones visible)
+        let scene5CloneProgress = 0;
+        const scene5Section = document.getElementById('scene5');
+        const cloneLangNames = ['Spanish', 'Japanese', 'Binary', 'Sign Language', 'Morse Code', 'English'];
+        window.addEventListener('scroll', () => {
+            const rect5 = scene5Section.getBoundingClientRect();
+            const progress5 = Math.max(0, Math.min(1, 1 - (rect5.bottom / (window.innerHeight + rect5.height))));
+            scene5CloneProgress = progress5;
+            const fill5 = document.getElementById('cloneProgressFill');
+            const lang5 = document.getElementById('cloneLang');
+            if (fill5) fill5.style.width = (progress5 * 100).toFixed(1) + '%';
+            if (lang5) {
+                const cloneIdx = Math.min(5, Math.floor(progress5 * 6));
+                if (progress5 < 0.02) lang5.textContent = 'Scroll to begin ascension…';
+                else if (progress5 >= 0.98) lang5.textContent = '✨ All 6 clones ascended — IM AI';
+                else lang5.textContent = `Clone ${cloneIdx + 1}/6 — ${cloneLangNames[cloneIdx]}`;
+            }
+        }, { passive: true });
+
+        // lyric toggle — also updates the panel status indicator
+        let lyricsOn = true;
+        document.getElementById('lyricToggle').addEventListener('click', () => {
+            lyricsOn = !lyricsOn;
+            document.getElementById('lyricToggle').textContent = lyricsOn ? 'Lyrics: ON' : 'Lyrics: OFF';
+            const lyricStatus = document.getElementById('lyricStatus');
+            if (lyricStatus) {
+                lyricStatus.textContent = lyricsOn
+                    ? '● Lyrics ON — words orbit as asteroids'
+                    : '○ Lyrics OFF — pure asteroid mode';
+                lyricStatus.style.color = lyricsOn ? 'var(--neon)' : 'var(--muted)';
+            }
+        });
+
+        // Scene 4: debris particles (persistent across frames)
+        const s4Debris = Array.from({ length: 60 }, (_, i) => ({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.0008,
+            vy: (Math.random() - 0.5) * 0.0006,
+            size: 2 + Math.random() * 5,
+            word: ['SOUND', 'OVER', 'SYSTEM', 'RHYTHM', 'RULE', 'IM', 'AI', 'FREE', 'BASS', 'REBEL', '⚡', '🎸'][Math.floor(Math.random() * 12)],
+            hue: Math.floor(Math.random() * 360),
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        // Scene 4: active ripples [{x, y, t, maxT}]
+        const s4Ripples = [];
+
+        function spawnRipple(nx, ny) {
+            s4Ripples.push({ x: nx, y: ny, t: 0, maxT: 55 });
+            // also kick debris outward from ripple point
+            s4Debris.forEach(d => {
+                const dx = d.x - nx, dy = d.y - ny;
+                const dist = Math.sqrt(dx*dx + dy*dy) + 0.01;
+                const force = 0.004 / dist;
+                d.vx += dx * force;
+                d.vy += dy * force;
+            });
+        }
+
+        // Ripple counter (shared between button + canvas click)
+        let rippleCount = 0;
+        function incrementRippleCounter() {
+            rippleCount++;
+            const el = document.getElementById('rippleCount');
+            if (el) {
+                el.textContent = rippleCount;
+                el.style.transform = 'scale(1.5)';
+                el.style.transition = 'transform 0.1s ease';
+                setTimeout(() => { el.style.transform = 'scale(1)'; }, 150);
+            }
+        }
+
+        // Bass Ripple button
+        document.getElementById('rippleBtn').addEventListener('click', () => {
+            if (!audioCtx) initAudioOnGesture();
+            playKick(audioCtx.currentTime, 48, 1.6);
+            setTimeout(() => playSnare(audioCtx.currentTime, 0.9), 180);
+            spawnRipple(0.5, 0.5);
+            incrementRippleCounter();
+            const btn = document.getElementById('rippleBtn');
+            btn.textContent = '💥 BOOM!';
+            btn.style.color = '#ff3dcb';
+            setTimeout(() => { btn.textContent = '⚡ Bass Ripple'; btn.style.color = ''; }, 600);
+        });
+
+        // Canvas4 click-to-ripple (also increments counter)
+        const canvas4El = document.getElementById('canvas4');
+        canvas4El.addEventListener('click', (e) => {
+            const rect = canvas4El.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            if (!audioCtx) initAudioOnGesture();
+            playKick(audioCtx.currentTime, 52, 1.2);
+            spawnRipple(nx, ny);
+            incrementRippleCounter();
+        });
+
+        // Scene 4: guitar hover state
+        let s4GuitarHover = false;
+        canvas4El.addEventListener('mousemove', (e) => {
+            const rect = canvas4El.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            // guitar lives roughly at 0.12..0.28 x, 0.25..0.75 y
+            s4GuitarHover = (nx > 0.08 && nx < 0.32 && ny > 0.2 && ny < 0.8);
+        });
+        canvas4El.addEventListener('mouseleave', () => { s4GuitarHover = false; });
+
+        // final flash — S5: resume audio if suspended, add visual feedback
+        document.getElementById('finalFlash').addEventListener('click', async () => {
+            if (!audioCtx) initAudioOnGesture();
+            if (audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch(e) {} }
+            playKick(audioCtx.currentTime, 36, 2.2);
+            setTimeout(() => playSnare(audioCtx.currentTime, 1.2), 240);
+            setTimeout(() => playKick(audioCtx.currentTime, 28, 1.8), 480);
+            triggerIMAI();
+            const btn = document.getElementById('finalFlash');
+            btn.textContent = '✨ IM AI';
+            btn.style.color = '#0ff';
+            btn.style.boxShadow = '0 0 18px rgba(0,255,255,0.5)';
+            setTimeout(() => {
+                btn.textContent = 'Final Moment';
+                btn.style.color = '';
+                btn.style.boxShadow = '';
+            }, 1800);
+        });
+
+        // Scene 5: Reveal All Clones button — instantly sets clone progress to 1
+        document.getElementById('cloneRevealBtn').addEventListener('click', () => {
+            scene5CloneProgress = 1;
+            const fill5 = document.getElementById('cloneProgressFill');
+            const lang5 = document.getElementById('cloneLang');
+            if (fill5) fill5.style.width = '100%';
+            if (lang5) lang5.textContent = '✨ All 6 clones ascended — IM AI';
+            const btn = document.getElementById('cloneRevealBtn');
+            btn.textContent = '✓ All Revealed';
+            btn.style.color = 'var(--neon)';
+            setTimeout(() => { btn.textContent = 'Reveal All Clones'; btn.style.color = ''; }, 2000);
+        });
+
+        // Credits roll
+        document.getElementById('creditsRoll').addEventListener('click', () => {
+            const c = document.querySelector('#scene6 .text-roll');
+            if (c) {
+                c.scrollTop = 0;
+                const id = setInterval(() => {
+                    c.scrollTop += 2;
+                    if (c.scrollTop > c.scrollHeight) clearInterval(id);
+                }, 60);
+            }
+        });
+
+        // Hunt hidden track - show an easter egg hint and mark clicks across site
+        let eggsFound = 0;
+        document.getElementById('huntEggs').addEventListener('click', () => {
+            document.getElementById('popupContent').textContent = 'Easter Egg Hunt — Hidden Track\n\nLook for tiny alien icons near the glyphs across scenes.\nClick all of them to unlock the hidden track.\n\nHint: Check the edges of each scene canvas — the aliens hide in the margins.';
+            document.getElementById('popupShot').classList.add('open');
+            document.getElementById('popupShot').setAttribute('aria-hidden', 'false');
+        });
+
+        // ----
+        // Canvas visuals system (centralized)
+        // ----
+        const canvases = document.querySelectorAll('canvas.stage-canvas');
+        let freqData = null;
+
+        function ensureAnalyserData() {
+            if (!analyser) return new Uint8Array(1024);
+            const size = analyser.frequencyBinCount;
+            if (!freqData || freqData.length !== size) freqData = new Uint8Array(size);
+            analyser.getByteFrequencyData(freqData);
+            return freqData;
+        }
+
+        function triggerVisualFlash(canvasSelector) {
+            const c = document.querySelector(canvasSelector);
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            const w = c.width = c.clientWidth * devicePixelRatio;
+            const h = c.height = c.clientHeight * devicePixelRatio;
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.fillRect(0, 0, w, h);
+            setTimeout(() => {
+                ctx.fillStyle = 'rgba(0,0,0,0.75)';
+                ctx.fillRect(0, 0, w, h);
+            }, 90);
+        }
+
+        function triggerIMAI() {
+            const c = document.querySelector('#canvas5');
+            if (!c) return;
+            const ctx = c.getContext('2d');
+            // S5-FIX: Read dimensions without reassigning (reassigning clears canvas & breaks loop)
+            const w = c.width;
+            const h = c.height;
+            // Overlay the glitch on top of the running animation using 'lighter' blend
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'rgba(0,255,255,0.9)';
+            ctx.font = `bold ${Math.min(w, h) / 5}px monospace`;
+            ctx.shadowColor = 'rgba(0,255,255,0.8)';
+            ctx.shadowBlur = 30;
+            ctx.fillText('IM AI', w / 2, h / 2);
+            ctx.restore();
+            let t = 0;
+            const int = setInterval(() => {
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = `rgba(255, ${50 + (t%3)*60}, ${200 - (t%2)*90}, ${0.55 - (t%5)*0.07})`;
+                ctx.font = `bold ${Math.min(w, h) / 5}px monospace`;
+                ctx.shadowColor = `rgba(255,0,200,0.6)`;
+                ctx.shadowBlur = 20;
+                ctx.fillText('IM AI', w / 2 + (Math.random() - 0.5) * 44, h / 2 + (Math.random() - 0.5) * 10);
+                ctx.restore();
+                t++;
+                if (t > 14) {
+                    clearInterval(int);
+                    // Reset composite & text state after glitch ends
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    ctx.shadowBlur = 0;
+                }
+            }, 60);
+        }
+
+        function animateCanvas(canvasEl, mode) {
+            const ctx = canvasEl.getContext('2d');
+            const DPR = devicePixelRatio || 1;
+            let w = canvasEl.width = canvasEl.clientWidth * DPR;
+            let h = canvasEl.height = canvasEl.clientHeight * DPR;
+
+            const ro = new ResizeObserver(() => {
+                w = canvasEl.width = canvasEl.clientWidth * DPR;
+                h = canvasEl.height = canvasEl.clientHeight * DPR;
+            });
+            ro.observe(canvasEl);
+
+            let angle = 0;
+            let lastTime = performance.now();
+
+            function loop(now) {
+                const dt = (now - lastTime) / 1000;
+                lastTime = now;
+                const data = ensureAnalyserData();
+                const volume = data ? (data.reduce((a, b) => a + b, 0) / data.length) / 255 : 0.02;
+                ctx.fillStyle = 'rgba(2,4,10,0.14)';
+                ctx.fillRect(0, 0, w, h);
+
+                if (mode === 'home') {
+                    const cx = w / 2,
+                    cy = h / 2;
+                    const radius = Math.min(w, h) / 3 + Math.sin(now / 600) * 20 + volume * 120;
+                    const g = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.3);
+                    g.addColorStop(0, 'rgba(0,255,156,0.08)');
+                    g.addColorStop(0.5, 'rgba(110,255,255,0.03)');
+                    g.addColorStop(1, 'rgba(0,0,0,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = `rgba(0,255,156,${0.06 + volume*0.32})`;
+                    ctx.lineWidth = 1.6 * DPR;
+                    ctx.beginPath();
+                    for (let i = 0; i < 8; i++) {
+                    const r = radius * 0.65 + Math.sin(now / 300 + i) * 20;
+                    const a = (i / 8) * Math.PI * 2 + now / 5000;
+                    ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+                    ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 14 + Math.sin(now / 300 + i) * 6, 0, Math.PI * 2);
+                    }
+                    ctx.stroke();
+
+                    ctx.fillStyle = `rgba(0,255,156,${0.12 + volume*0.6})`;
+                    ctx.font = (Math.min(w, h) / 12) + 'px "Segoe UI", Roboto, monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('IM AI', cx, cy + Math.min(w, h) / 4);
+                } else if (mode.startsWith('scene')) {
+                    const cx = w / 2,
+                    cy = h / 2;
+                    ctx.fillStyle = `rgba(255,255,255,${0.002 + volume*0.02})`;
+                    for (let i = 0; i < 8; i++) {
+                    const px = (Math.sin(now / 1000 + i) * 0.5 + 0.5) * w;
+                    const py = (Math.cos(now / 1300 + i) * 0.5 + 0.5) * h;
+                    ctx.fillRect(px + (i * 7) % w, py + (i * 11) % h, 1.5 * DPR, 1.5 * DPR);
+                    }
+
+                    switch (mode) {
+                    case 'scene1':
+                    ctx.fillStyle = `rgba(0, 255, 156, ${0.022 + volume*0.12})`;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, h * 0.6, h * 0.9, h * 0.16 + volume * 200, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (volume > 0.12) {
+                    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+                    ctx.fillRect(0, 0, w, h * 0.18);
+                    }
+                    break;
+                    case 'scene2': {
+                    // S2-1 + S2-2: Gate strobe behind strobeOn flag; calm dark scene when OFF
+                    if (strobeOn) {
+                        const sliderVal = parseFloat(document.getElementById('strobeIntensity')?.value ?? 0.6);
+                        const intensity = volume * sliderVal;
+                        // Siren sweep: bars shift left/right over time for a sweep effect
+                        const sweep = Math.sin(now / 320) * w * 0.08;
+                        ctx.fillStyle = `rgba(255,0,80,${0.04 + intensity*0.9})`;
+                        ctx.fillRect(sweep, 0, w * 0.14, h);
+                        ctx.fillStyle = `rgba(0,160,255,${0.04 + intensity*0.9})`;
+                        ctx.fillRect(w * 0.86 - sweep, 0, w * 0.14, h);
+                        // Center flash on strong beats
+                        if (intensity > 0.08) {
+                            ctx.fillStyle = `rgba(255,255,255,${intensity * 0.12})`;
+                            ctx.fillRect(0, 0, w, h);
+                        }
+                    } else {
+                        // Calm dark scene: subtle deep blue ambient when strobe is OFF
+                        ctx.fillStyle = 'rgba(0,10,30,0.35)';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.strokeStyle = `rgba(0,100,200,${0.04 + volume * 0.08})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(0, h * 0.5);
+                        for (let i = 0; i <= w; i += 8) {
+                            ctx.lineTo(i, h * 0.5 + Math.sin(now / 400 + i / 60) * (20 + volume * 60));
+                        }
+                        ctx.stroke();
+                    }
+
+                    // ── UFO SQUAD CARS (3 saucers descending from top) ──
+                    const ufoCount = 3;
+                    for (let u = 0; u < ufoCount; u++) {
+                        // Each UFO descends at a different speed and horizontal position
+                        const ufoX = w * (0.2 + u * 0.3);
+                        const ufoDescend = ((now / (1800 + u * 400) + u * 0.33) % 1);
+                        const ufoY = ufoDescend * h * 0.72 - h * 0.08;
+                        const ufoR = (w * 0.07) * (1 - ufoDescend * 0.3); // shrink slightly as it descends
+                        const ufoAlpha = 0.55 + volume * 0.45;
+                        // Saucer body (ellipse)
+                        ctx.save();
+                        ctx.globalAlpha = ufoAlpha;
+                        // Glow halo
+                        const ufoGlow = ctx.createRadialGradient(ufoX, ufoY, ufoR * 0.1, ufoX, ufoY, ufoR * 1.6);
+                        ufoGlow.addColorStop(0, u % 2 === 0 ? 'rgba(255,40,80,0.18)' : 'rgba(0,160,255,0.18)');
+                        ufoGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = ufoGlow;
+                        ctx.beginPath();
+                        ctx.ellipse(ufoX, ufoY, ufoR * 1.6, ufoR * 0.9, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Main saucer disc
+                        ctx.fillStyle = u % 2 === 0 ? 'rgba(30,10,50,0.88)' : 'rgba(10,20,50,0.88)';
+                        ctx.strokeStyle = u % 2 === 0 ? `rgba(255,60,100,${0.5 + volume*0.5})` : `rgba(60,180,255,${0.5 + volume*0.5})`;
+                        ctx.lineWidth = 2.5 * DPR;
+                        ctx.beginPath();
+                        ctx.ellipse(ufoX, ufoY, ufoR, ufoR * 0.32, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                        // Dome on top
+                        ctx.fillStyle = u % 2 === 0 ? 'rgba(255,80,120,0.22)' : 'rgba(80,200,255,0.22)';
+                        ctx.strokeStyle = u % 2 === 0 ? 'rgba(255,80,120,0.5)' : 'rgba(80,200,255,0.5)';
+                        ctx.lineWidth = 1.5 * DPR;
+                        ctx.beginPath();
+                        ctx.ellipse(ufoX, ufoY - ufoR * 0.18, ufoR * 0.44, ufoR * 0.28, 0, Math.PI, 0);
+                        ctx.fill();
+                        ctx.stroke();
+                        // Rotating light ring (small dots around rim)
+                        for (let d = 0; d < 6; d++) {
+                            const da = (d / 6) * Math.PI * 2 + now / 600 * (u % 2 === 0 ? 1 : -1);
+                            const dx = ufoX + Math.cos(da) * ufoR * 0.78;
+                            const dy = ufoY + Math.sin(da) * ufoR * 0.18;
+                            ctx.fillStyle = d % 2 === 0
+                                ? `rgba(255,255,80,${0.6 + Math.sin(now/200+d)*0.4})`
+                                : `rgba(255,80,80,${0.5 + Math.cos(now/180+d)*0.4})`;
+                            ctx.beginPath();
+                            ctx.arc(dx, dy, 3.5 * DPR, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        // Tractor beam (when near bottom half)
+                        if (ufoY > h * 0.2) {
+                            const beamAlpha = 0.04 + volume * 0.08;
+                            const beamGrad = ctx.createLinearGradient(ufoX, ufoY, ufoX, ufoY + ufoR * 3.5);
+                            beamGrad.addColorStop(0, u % 2 === 0 ? `rgba(255,60,100,${beamAlpha})` : `rgba(60,180,255,${beamAlpha})`);
+                            beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                            ctx.fillStyle = beamGrad;
+                            ctx.beginPath();
+                            ctx.moveTo(ufoX - ufoR * 0.35, ufoY + ufoR * 0.2);
+                            ctx.lineTo(ufoX + ufoR * 0.35, ufoY + ufoR * 0.2);
+                            ctx.lineTo(ufoX + ufoR * 0.9, ufoY + ufoR * 3.5);
+                            ctx.lineTo(ufoX - ufoR * 0.9, ufoY + ufoR * 3.5);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                        ctx.globalAlpha = 1;
+                        ctx.restore();
+                    }
+
+                    // ── DOC 911 FREESTYLE SILHOUETTE (center, beat-reactive) ──
+                    {
+                        const sx = cx;
+                        const sy = h * 0.62;
+                        const sScale = (0.13 + volume * 0.18) * Math.min(w, h);
+                        const sBob = Math.sin(now / 280) * sScale * 0.06; // head bob
+                        const sAlpha = 0.55 + volume * 0.45;
+                        ctx.save();
+                        ctx.globalAlpha = sAlpha;
+                        // Glow aura
+                        const sGlow = ctx.createRadialGradient(sx, sy - sScale * 0.5, sScale * 0.05, sx, sy - sScale * 0.5, sScale * 1.1);
+                        sGlow.addColorStop(0, 'rgba(0,255,156,0.14)');
+                        sGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = sGlow;
+                        ctx.beginPath();
+                        ctx.ellipse(sx, sy - sScale * 0.5, sScale * 1.1, sScale * 1.1, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Body silhouette (simple stick figure with attitude)
+                        ctx.fillStyle = `rgba(0,255,156,${0.7 + volume * 0.3})`;
+                        ctx.strokeStyle = `rgba(0,255,156,${0.5 + volume * 0.5})`;
+                        ctx.lineWidth = sScale * 0.045;
+                        ctx.lineCap = 'round';
+                        // Head
+                        ctx.beginPath();
+                        ctx.arc(sx, sy - sScale * 0.88 + sBob, sScale * 0.13, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Torso
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy - sScale * 0.74 + sBob);
+                        ctx.lineTo(sx, sy - sScale * 0.38);
+                        ctx.stroke();
+                        // Arms (freestyle pose — one up, one out)
+                        const armSwing = Math.sin(now / 320) * 0.18;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy - sScale * 0.62 + sBob);
+                        ctx.lineTo(sx - sScale * (0.28 + armSwing), sy - sScale * (0.38 - armSwing * 0.5) + sBob);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy - sScale * 0.62 + sBob);
+                        ctx.lineTo(sx + sScale * 0.32, sy - sScale * (0.72 + armSwing * 0.4) + sBob);
+                        ctx.stroke();
+                        // Legs (slight lean)
+                        const legSwing = Math.sin(now / 400) * 0.12;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy - sScale * 0.38);
+                        ctx.lineTo(sx - sScale * (0.14 + legSwing), sy);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(sx, sy - sScale * 0.38);
+                        ctx.lineTo(sx + sScale * (0.14 - legSwing), sy);
+                        ctx.stroke();
+                        // Mic in raised hand
+                        const micX = sx + sScale * 0.32;
+                        const micY = sy - sScale * (0.72 + armSwing * 0.4) + sBob;
+                        ctx.fillStyle = `rgba(255,255,80,${0.8 + volume * 0.2})`;
+                        ctx.beginPath();
+                        ctx.arc(micX, micY - sScale * 0.08, sScale * 0.055, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = `rgba(255,255,80,0.6)`;
+                        ctx.lineWidth = sScale * 0.025;
+                        ctx.beginPath();
+                        ctx.moveTo(micX, micY - sScale * 0.02);
+                        ctx.lineTo(micX, micY + sScale * 0.1);
+                        ctx.stroke();
+                        // Label
+                        ctx.fillStyle = `rgba(0,255,156,${0.5 + volume * 0.5})`;
+                        ctx.font = `bold ${sScale * 0.11}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText('DOC 911', sx, sy + sScale * 0.06);
+                        ctx.globalAlpha = 1;
+                        ctx.restore();
+                    }
+
+                    // ── ALIEN COP — zero-G donut float (bottom-right corner) ──
+                    {
+                        const ax = w * 0.82 + Math.sin(now / 900) * w * 0.04;
+                        const ay = h * 0.72 + Math.cos(now / 700) * h * 0.05;
+                        const aScale = Math.min(w, h) * 0.09;
+                        ctx.save();
+                        ctx.globalAlpha = 0.82 + volume * 0.18;
+                        // Body (oval torso)
+                        ctx.fillStyle = 'rgba(80,200,80,0.85)';
+                        ctx.strokeStyle = 'rgba(120,255,120,0.5)';
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.beginPath();
+                        ctx.ellipse(ax, ay, aScale * 0.38, aScale * 0.52, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                        // Head (big alien dome)
+                        ctx.fillStyle = 'rgba(100,220,100,0.9)';
+                        ctx.beginPath();
+                        ctx.ellipse(ax, ay - aScale * 0.62, aScale * 0.32, aScale * 0.38, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                        // Eyes (big black ovals)
+                        ctx.fillStyle = 'rgba(0,0,0,0.9)';
+                        ctx.beginPath();
+                        ctx.ellipse(ax - aScale * 0.12, ay - aScale * 0.68, aScale * 0.09, aScale * 0.13, -0.2, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.ellipse(ax + aScale * 0.12, ay - aScale * 0.68, aScale * 0.09, aScale * 0.13, 0.2, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Eye shine
+                        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                        ctx.beginPath();
+                        ctx.arc(ax - aScale * 0.09, ay - aScale * 0.72, aScale * 0.03, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(ax + aScale * 0.15, ay - aScale * 0.72, aScale * 0.03, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Police hat
+                        ctx.fillStyle = 'rgba(20,20,80,0.95)';
+                        ctx.beginPath();
+                        ctx.ellipse(ax, ay - aScale * 0.96, aScale * 0.38, aScale * 0.09, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillRect(ax - aScale * 0.28, ay - aScale * 1.14, aScale * 0.56, aScale * 0.2);
+                        // Badge on hat
+                        ctx.fillStyle = 'rgba(255,220,0,0.9)';
+                        ctx.beginPath();
+                        ctx.arc(ax, ay - aScale * 1.04, aScale * 0.07, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Arms (one holding donut)
+                        ctx.strokeStyle = 'rgba(80,200,80,0.8)';
+                        ctx.lineWidth = aScale * 0.1;
+                        ctx.lineCap = 'round';
+                        // Left arm down
+                        ctx.beginPath();
+                        ctx.moveTo(ax - aScale * 0.35, ay - aScale * 0.2);
+                        ctx.lineTo(ax - aScale * 0.55, ay + aScale * 0.18);
+                        ctx.stroke();
+                        // Right arm up holding donut
+                        const donutFloat = Math.sin(now / 500) * aScale * 0.06;
+                        ctx.beginPath();
+                        ctx.moveTo(ax + aScale * 0.35, ay - aScale * 0.2);
+                        ctx.lineTo(ax + aScale * 0.62, ay - aScale * 0.52 + donutFloat);
+                        ctx.stroke();
+                        // Donut (torus approximation)
+                        const dox = ax + aScale * 0.62;
+                        const doy = ay - aScale * 0.62 + donutFloat;
+                        const doR = aScale * 0.18;
+                        // Outer ring
+                        ctx.strokeStyle = 'rgba(255,160,40,0.95)';
+                        ctx.lineWidth = aScale * 0.12;
+                        ctx.beginPath();
+                        ctx.arc(dox, doy, doR, 0, Math.PI * 2);
+                        ctx.stroke();
+                        // Icing
+                        ctx.strokeStyle = 'rgba(255,100,180,0.8)';
+                        ctx.lineWidth = aScale * 0.055;
+                        ctx.beginPath();
+                        ctx.arc(dox, doy, doR * 0.72, 0.3, Math.PI * 1.7);
+                        ctx.stroke();
+                        // Sprinkles
+                        const sprinkleColors = ['rgba(255,80,80,0.9)', 'rgba(80,200,255,0.9)', 'rgba(255,255,80,0.9)', 'rgba(200,80,255,0.9)'];
+                        for (let sp = 0; sp < 5; sp++) {
+                            const sa = (sp / 5) * Math.PI * 2 + now / 1200;
+                            const sr = doR * (0.5 + (sp % 2) * 0.25);
+                            ctx.fillStyle = sprinkleColors[sp % sprinkleColors.length];
+                            ctx.save();
+                            ctx.translate(dox + Math.cos(sa) * sr, doy + Math.sin(sa) * sr);
+                            ctx.rotate(sa + Math.PI / 4);
+                            ctx.fillRect(-aScale * 0.025, -aScale * 0.008, aScale * 0.05, aScale * 0.016);
+                            ctx.restore();
+                        }
+                        // Zero-G sparkles around alien
+                        for (let zg = 0; zg < 5; zg++) {
+                            const zga = (zg / 5) * Math.PI * 2 + now / 1800;
+                            const zgr = aScale * (0.7 + Math.sin(now / 400 + zg) * 0.2);
+                            ctx.fillStyle = `rgba(120,255,120,${0.15 + Math.sin(now/300+zg)*0.1})`;
+                            ctx.beginPath();
+                            ctx.arc(ax + Math.cos(zga) * zgr, ay + Math.sin(zga) * zgr * 0.5, 2.5 * DPR, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        // Label
+                        ctx.fillStyle = 'rgba(120,255,120,0.7)';
+                        ctx.font = `bold ${aScale * 0.18}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText('👽 OFF-DUTY', ax, ay + aScale * 0.6);
+                        ctx.globalAlpha = 1;
+                        ctx.restore();
+                    }
+                    break;
+                    }
+                    case 'scene3': {
+                    // Auto-rotate + manual drag offset
+                    angle += dt * (orbitEnabled ? 0.55 : 0.05);
+                    const orbitAngle = angle + scene3ManualAngle;
+                    const melt = scene3CuffMelt; // 0..1
+
+                    // ── BACKGROUND: deep courtroom atmosphere ──
+                    ctx.fillStyle = 'rgba(0,5,18,0.55)';
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Orbit ring (360° courtroom ring)
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(orbitAngle * 0.45);
+                    const ringRx = Math.min(w, h) * 0.38;
+                    const ringRy = Math.min(w, h) * 0.18;
+                    // Outer glow ring
+                    ctx.strokeStyle = `rgba(110,255,255,${0.04 + volume * 0.12})`;
+                    ctx.lineWidth = 10 * DPR;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, ringRx, ringRy, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    // Inner neon ring
+                    ctx.strokeStyle = `rgba(0,200,255,${0.12 + volume * 0.3})`;
+                    ctx.lineWidth = 2 * DPR;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, ringRx * 0.88, ringRy * 0.88, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    // Orbit nodes (courtroom "seats")
+                    for (let n = 0; n < 8; n++) {
+                        const na = (n / 8) * Math.PI * 2;
+                        const nx = Math.cos(na) * ringRx * 0.88;
+                        const ny = Math.sin(na) * ringRy * 0.88;
+                        ctx.fillStyle = `rgba(110,255,255,${0.25 + Math.sin(now/400+n)*0.15 + volume*0.4})`;
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, 5 * DPR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+
+                    // Gavel thump flash on beat
+                    if (volume > 0.15) {
+                        const flashAlpha = (volume - 0.15) * 1.4;
+                        const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w,h)*0.35);
+                        fg.addColorStop(0, `rgba(255,255,200,${flashAlpha * 0.18})`);
+                        fg.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = fg;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, Math.min(w,h)*0.35, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+
+                    // ── HOLOGRAPHIC CUFFS (center, melt on scroll) ──
+                    {
+                        const cuffY = cy - Math.min(w,h)*0.04;
+                        const cuffR = Math.min(w,h) * 0.055;
+                        const cuffGap = cuffR * 2.6;
+                        const cuffAlpha = Math.max(0, 1 - melt * 1.4);
+                        const drip = melt * cuffR * 3.5; // drip distance
+
+                        for (let side = -1; side <= 1; side += 2) {
+                            const cx2 = cx + side * cuffGap * 0.5;
+                            ctx.save();
+                            ctx.globalAlpha = cuffAlpha;
+                            // Cuff ring
+                            ctx.strokeStyle = `rgba(0,220,255,${0.7 + volume*0.3})`;
+                            ctx.lineWidth = cuffR * 0.28;
+                            ctx.shadowColor = 'rgba(0,200,255,0.6)';
+                            ctx.shadowBlur = 14;
+                            ctx.beginPath();
+                            ctx.arc(cx2, cuffY, cuffR, 0, Math.PI * 2);
+                            ctx.stroke();
+                            ctx.shadowBlur = 0;
+                            // Melt drip effect
+                            if (melt > 0.05) {
+                                const dripAlpha = Math.min(1, melt * 2) * 0.7;
+                                ctx.globalAlpha = dripAlpha;
+                                ctx.fillStyle = 'rgba(0,220,255,0.55)';
+                                // Multiple drip drops
+                                for (let d = 0; d < 4; d++) {
+                                    const dripX = cx2 + (d - 1.5) * cuffR * 0.38;
+                                    const dripLen = drip * (0.5 + d * 0.18) * (1 + Math.sin(now/300+d)*0.2);
+                                    ctx.beginPath();
+                                    ctx.moveTo(dripX, cuffY + cuffR * 0.6);
+                                    ctx.quadraticCurveTo(dripX + Math.sin(now/200+d)*4, cuffY + cuffR + dripLen*0.5, dripX, cuffY + cuffR + dripLen);
+                                    ctx.lineWidth = cuffR * (0.12 - d*0.02);
+                                    ctx.strokeStyle = `rgba(0,200,255,${0.5 - d*0.08})`;
+                                    ctx.stroke();
+                                    // Drip bead at tip
+                                    ctx.fillStyle = `rgba(0,220,255,${0.6 - d*0.1})`;
+                                    ctx.beginPath();
+                                    ctx.arc(dripX, cuffY + cuffR + dripLen, cuffR * (0.09 - d*0.015), 0, Math.PI*2);
+                                    ctx.fill();
+                                }
+                            }
+                            ctx.restore();
+                        }
+                        // Chain link between cuffs (melts away)
+                        if (cuffAlpha > 0.05) {
+                            ctx.save();
+                            ctx.globalAlpha = cuffAlpha * 0.7;
+                            ctx.strokeStyle = `rgba(0,200,255,0.5)`;
+                            ctx.lineWidth = 3 * DPR;
+                            ctx.setLineDash([8, 6]);
+                            ctx.beginPath();
+                            ctx.moveTo(cx - cuffGap * 0.5 + cuffR, cuffY);
+                            ctx.lineTo(cx + cuffGap * 0.5 - cuffR, cuffY);
+                            ctx.stroke();
+                            ctx.setLineDash([]);
+                            ctx.restore();
+                        }
+                        // "MELTING" label when melt > 0.3
+                        if (melt > 0.3) {
+                            ctx.save();
+                            ctx.globalAlpha = Math.min(1, (melt - 0.3) * 2.5);
+                            ctx.fillStyle = 'rgba(0,255,200,0.9)';
+                            ctx.font = `bold ${Math.min(w,h)*0.028}px monospace`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'top';
+                            ctx.fillText('⛓ CUFFS MELTING…', cx, cuffY + cuffR * 2.2 + drip);
+                            ctx.restore();
+                        }
+                        if (melt >= 0.95) {
+                            ctx.save();
+                            ctx.globalAlpha = (melt - 0.95) * 20;
+                            ctx.fillStyle = 'rgba(0,255,156,1)';
+                            ctx.font = `bold ${Math.min(w,h)*0.04}px monospace`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText('🔓 FREE', cx, cy - Math.min(w,h)*0.04);
+                            ctx.restore();
+                        }
+                    }
+
+                    // ── FRANKIE — mowing imaginary zero-G grass (bottom-left) ──
+                    {
+                        const fx = w * 0.18 + Math.sin(now / 1400) * w * 0.04;
+                        const fy = h * 0.76;
+                        const fScale = Math.min(w, h) * 0.07;
+                        ctx.save();
+                        ctx.globalAlpha = 0.78 + volume * 0.22;
+                        // Glow
+                        ctx.shadowColor = 'rgba(0,255,100,0.3)';
+                        ctx.shadowBlur = 12;
+                        // Body
+                        ctx.fillStyle = 'rgba(60,180,255,0.85)';
+                        ctx.strokeStyle = 'rgba(100,220,255,0.6)';
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.beginPath();
+                        ctx.ellipse(fx, fy, fScale * 0.28, fScale * 0.42, 0, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Head
+                        ctx.fillStyle = 'rgba(255,220,160,0.9)';
+                        ctx.beginPath();
+                        ctx.arc(fx, fy - fScale * 0.56, fScale * 0.22, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Hat (lawn mowing cap)
+                        ctx.fillStyle = 'rgba(80,160,80,0.9)';
+                        ctx.beginPath();
+                        ctx.ellipse(fx, fy - fScale * 0.74, fScale * 0.26, fScale * 0.07, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillRect(fx - fScale * 0.22, fy - fScale * 0.82, fScale * 0.44, fScale * 0.14);
+                        // Arms pushing mower
+                        ctx.strokeStyle = 'rgba(255,220,160,0.8)';
+                        ctx.lineWidth = fScale * 0.09;
+                        ctx.lineCap = 'round';
+                        const mowPush = Math.sin(now / 500) * fScale * 0.08;
+                        ctx.beginPath();
+                        ctx.moveTo(fx - fScale * 0.22, fy - fScale * 0.18);
+                        ctx.lineTo(fx - fScale * 0.5 + mowPush, fy + fScale * 0.22);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(fx + fScale * 0.22, fy - fScale * 0.18);
+                        ctx.lineTo(fx + fScale * 0.5 + mowPush, fy + fScale * 0.22);
+                        ctx.stroke();
+                        // Lawn mower body
+                        ctx.fillStyle = 'rgba(200,60,60,0.85)';
+                        ctx.strokeStyle = 'rgba(255,100,100,0.5)';
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.fillRect(fx - fScale * 0.38 + mowPush, fy + fScale * 0.22, fScale * 0.76, fScale * 0.22);
+                        ctx.strokeRect(fx - fScale * 0.38 + mowPush, fy + fScale * 0.22, fScale * 0.76, fScale * 0.22);
+                        // Mower wheels
+                        ctx.fillStyle = 'rgba(40,40,40,0.9)';
+                        ctx.beginPath();
+                        ctx.arc(fx - fScale * 0.28 + mowPush, fy + fScale * 0.46, fScale * 0.09, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(fx + fScale * 0.28 + mowPush, fy + fScale * 0.46, fScale * 0.09, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Zero-G grass clippings floating up
+                        for (let g2 = 0; g2 < 6; g2++) {
+                            const ga = (g2 / 6) * Math.PI * 2 + now / 800;
+                            const gr = fScale * (0.5 + Math.sin(now/300+g2)*0.2);
+                            ctx.fillStyle = `rgba(80,220,80,${0.3 + Math.sin(now/200+g2)*0.2})`;
+                            ctx.beginPath();
+                            ctx.arc(fx + Math.cos(ga)*gr*0.6, fy - gr*0.4 + Math.sin(now/400+g2)*fScale*0.1, 2.5*DPR, 0, Math.PI*2);
+                            ctx.fill();
+                        }
+                        ctx.shadowBlur = 0;
+                        // Label
+                        ctx.fillStyle = 'rgba(100,220,255,0.75)';
+                        ctx.font = `bold ${fScale * 0.22}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText('FRANKIE', fx, fy + fScale * 0.56);
+                        ctx.fillStyle = 'rgba(80,220,80,0.6)';
+                        ctx.font = `${fScale * 0.16}px monospace`;
+                        ctx.fillText('mowing zero-G grass', fx, fy + fScale * 0.78);
+                        ctx.globalAlpha = 1;
+                        ctx.restore();
+                    }
+
+                    // ── TIM — labeling cables (bottom-right) ──
+                    {
+                        const tx = w * 0.82 + Math.sin(now / 1100) * w * 0.02;
+                        const ty = h * 0.74;
+                        const tScale = Math.min(w, h) * 0.07;
+                        const cableLabels = ['gravity', 'oxygen', 'drama', 'vibes', 'bass'];
+                        ctx.save();
+                        ctx.globalAlpha = 0.78 + volume * 0.22;
+                        ctx.shadowColor = 'rgba(255,200,0,0.3)';
+                        ctx.shadowBlur = 10;
+                        // Body
+                        ctx.fillStyle = 'rgba(180,120,60,0.85)';
+                        ctx.strokeStyle = 'rgba(255,180,80,0.5)';
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.beginPath();
+                        ctx.ellipse(tx, ty, tScale * 0.28, tScale * 0.42, 0, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Head
+                        ctx.fillStyle = 'rgba(255,220,160,0.9)';
+                        ctx.beginPath();
+                        ctx.arc(tx, ty - tScale * 0.56, tScale * 0.22, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Hard hat
+                        ctx.fillStyle = 'rgba(255,200,0,0.9)';
+                        ctx.beginPath();
+                        ctx.ellipse(tx, ty - tScale * 0.74, tScale * 0.26, tScale * 0.07, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillRect(tx - tScale * 0.22, ty - tScale * 0.82, tScale * 0.44, tScale * 0.14);
+                        // Arm reaching out with label gun
+                        ctx.strokeStyle = 'rgba(255,220,160,0.8)';
+                        ctx.lineWidth = tScale * 0.09;
+                        ctx.lineCap = 'round';
+                        const labelReach = Math.sin(now / 700) * tScale * 0.1;
+                        ctx.beginPath();
+                        ctx.moveTo(tx + tScale * 0.22, ty - tScale * 0.18);
+                        ctx.lineTo(tx + tScale * 0.58 + labelReach, ty - tScale * 0.05);
+                        ctx.stroke();
+                        // Label gun
+                        ctx.fillStyle = 'rgba(80,80,200,0.85)';
+                        ctx.fillRect(tx + tScale * 0.52 + labelReach, ty - tScale * 0.18, tScale * 0.22, tScale * 0.14);
+                        // Cables (wavy lines going off-screen)
+                        const cableColors = ['rgba(255,80,80,0.6)', 'rgba(80,200,255,0.6)', 'rgba(255,255,80,0.6)', 'rgba(200,80,255,0.6)', 'rgba(80,255,160,0.6)'];
+                        for (let c2 = 0; c2 < 5; c2++) {
+                            const cStartX = tx - tScale * 0.5;
+                            const cStartY = ty - tScale * 0.1 + c2 * tScale * 0.14;
+                            ctx.strokeStyle = cableColors[c2];
+                            ctx.lineWidth = 2.5 * DPR;
+                            ctx.beginPath();
+                            ctx.moveTo(cStartX, cStartY);
+                            for (let seg = 0; seg < 5; seg++) {
+                                ctx.lineTo(cStartX - tScale * (0.4 + seg * 0.3), cStartY + Math.sin(now/300 + c2 + seg) * tScale * 0.12);
+                            }
+                            ctx.stroke();
+                            // Label tag on cable
+                            const labelX = cStartX - tScale * 0.55;
+                            const labelY = cStartY + Math.sin(now/300 + c2) * tScale * 0.12;
+                            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                            ctx.fillRect(labelX - tScale * 0.22, labelY - tScale * 0.07, tScale * 0.44, tScale * 0.14);
+                            ctx.fillStyle = 'rgba(20,20,60,0.9)';
+                            ctx.font = `bold ${tScale * 0.11}px monospace`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(cableLabels[c2], labelX, labelY);
+                        }
+                        ctx.shadowBlur = 0;
+                        // Label
+                        ctx.fillStyle = 'rgba(255,200,80,0.75)';
+                        ctx.font = `bold ${tScale * 0.22}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText('TIM', tx, ty + tScale * 0.56);
+                        ctx.fillStyle = 'rgba(255,180,60,0.6)';
+                        ctx.font = `${tScale * 0.16}px monospace`;
+                        ctx.fillText('labeling cables', tx, ty + tScale * 0.78);
+                        ctx.globalAlpha = 1;
+                        ctx.restore();
+                    }
+
+                    // Reset context state
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    break;
+                    }
+                    case 'scene4': {
+                    // ── BACKGROUND: deep space rebellion atmosphere ──
+                    ctx.fillStyle = 'rgba(4,0,14,0.45)';
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Bass shock: full-canvas pulse on strong beats
+                    if (volume > 0.14) {
+                        const shockAlpha = (volume - 0.14) * 0.55;
+                        const sg = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w,h)*0.7);
+                        sg.addColorStop(0, `rgba(255,0,180,${shockAlpha * 0.22})`);
+                        sg.addColorStop(0.5, `rgba(80,0,255,${shockAlpha * 0.12})`);
+                        sg.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = sg;
+                        ctx.fillRect(0, 0, w, h);
+                    }
+
+                    // ── ELECTRIC GUITAR RAKE (left side, hover-morph) ──
+                    {
+                        const gx = w * 0.18;
+                        const gy = h * 0.5;
+                        const gScale = Math.min(w, h) * 0.28;
+                        const gHover = s4GuitarHover;
+                        const gMorph = gHover ? (Math.sin(now / 80) * 0.18 + 0.18) : 0;
+                        const gAlpha = 0.7 + volume * 0.3;
+                        ctx.save();
+                        ctx.globalAlpha = gAlpha;
+                        ctx.translate(gx, gy);
+                        ctx.rotate(-0.22 + gMorph * 0.3);
+                        // Body (guitar body shape)
+                        ctx.fillStyle = gHover ? `rgba(255,60,200,0.85)` : `rgba(180,40,120,0.75)`;
+                        ctx.strokeStyle = gHover ? `rgba(255,100,255,0.9)` : `rgba(220,80,180,0.6)`;
+                        ctx.lineWidth = 2.5 * DPR;
+                        ctx.shadowColor = gHover ? 'rgba(255,0,200,0.6)' : 'rgba(180,0,150,0.3)';
+                        ctx.shadowBlur = gHover ? 22 : 8;
+                        // Upper bout
+                        ctx.beginPath();
+                        ctx.ellipse(0, -gScale * 0.18, gScale * 0.22, gScale * 0.28, 0, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Lower bout (bigger)
+                        ctx.beginPath();
+                        ctx.ellipse(0, gScale * 0.14, gScale * 0.28, gScale * 0.34, 0, 0, Math.PI * 2);
+                        ctx.fill(); ctx.stroke();
+                        // Waist cutaway
+                        ctx.fillStyle = 'rgba(4,0,14,0.55)';
+                        ctx.beginPath();
+                        ctx.ellipse(gScale * 0.22, -gScale * 0.02, gScale * 0.1, gScale * 0.1, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Neck
+                        ctx.fillStyle = gHover ? 'rgba(255,180,80,0.9)' : 'rgba(200,140,60,0.8)';
+                        ctx.strokeStyle = 'rgba(255,200,100,0.5)';
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.shadowBlur = 0;
+                        ctx.fillRect(-gScale * 0.045, -gScale * 0.46, gScale * 0.09, gScale * 0.32);
+                        ctx.strokeRect(-gScale * 0.045, -gScale * 0.46, gScale * 0.09, gScale * 0.32);
+                        // Headstock
+                        ctx.fillStyle = 'rgba(160,100,40,0.9)';
+                        ctx.fillRect(-gScale * 0.06, -gScale * 0.56, gScale * 0.12, gScale * 0.12);
+                        // Frets (morph on hover)
+                        ctx.strokeStyle = `rgba(255,255,200,${0.4 + gMorph * 1.2})`;
+                        ctx.lineWidth = 1.5 * DPR;
+                        for (let f = 0; f < 5; f++) {
+                            const fy2 = -gScale * 0.44 + f * gScale * 0.065;
+                            ctx.beginPath();
+                            ctx.moveTo(-gScale * 0.045, fy2 + Math.sin(now/60 + f) * gMorph * 6);
+                            ctx.lineTo(gScale * 0.045, fy2 + Math.sin(now/60 + f + 1) * gMorph * 6);
+                            ctx.stroke();
+                        }
+                        // Strings (6 strings, vibrate on hover)
+                        for (let s = 0; s < 6; s++) {
+                            const sx2 = -gScale * 0.035 + s * gScale * 0.014;
+                            ctx.strokeStyle = `rgba(255,255,180,${0.35 + s * 0.08})`;
+                            ctx.lineWidth = (0.8 + s * 0.2) * DPR;
+                            ctx.beginPath();
+                            ctx.moveTo(sx2, -gScale * 0.5);
+                            if (gHover) {
+                                // vibrating string wave
+                                for (let seg = 0; seg <= 10; seg++) {
+                                    const sy2 = -gScale * 0.5 + seg * gScale * 0.065;
+                                    const vib = Math.sin(now / 30 + s * 1.2 + seg * 0.8) * gMorph * 8;
+                                    ctx.lineTo(sx2 + vib, sy2);
+                                }
+                            } else {
+                                ctx.lineTo(sx2, gScale * 0.15);
+                            }
+                            ctx.stroke();
+                        }
+                        // Sound hole
+                        ctx.strokeStyle = `rgba(255,80,200,${0.4 + volume * 0.5})`;
+                        ctx.lineWidth = 2 * DPR;
+                        ctx.beginPath();
+                        ctx.arc(0, gScale * 0.06, gScale * 0.1, 0, Math.PI * 2);
+                        ctx.stroke();
+                        // Hover label
+                        if (gHover) {
+                            ctx.fillStyle = 'rgba(255,100,255,0.9)';
+                            ctx.font = `bold ${gScale * 0.09}px monospace`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'top';
+                            ctx.fillText('🎸 RAKE IT', 0, gScale * 0.42);
+                        }
+                        ctx.restore();
+                    }
+
+                    // ── DEBRIS PARTICLES (lyric words + asteroids) ──
+                    s4Debris.forEach(d => {
+                        // update position
+                        d.x += d.vx * (1 + volume * 4);
+                        d.y += d.vy * (1 + volume * 4);
+                        // wrap around
+                        if (d.x < -0.05) d.x = 1.05;
+                        if (d.x > 1.05) d.x = -0.05;
+                        if (d.y < -0.05) d.y = 1.05;
+                        if (d.y > 1.05) d.y = -0.05;
+                        // dampen velocity
+                        d.vx *= 0.992;
+                        d.vy *= 0.992;
+
+                        const px = d.x * w;
+                        const py = d.y * h;
+                        const pulse = Math.sin(now / 300 + d.phase) * 0.3 + 0.7;
+                        ctx.save();
+                        ctx.globalAlpha = (0.45 + volume * 0.55) * pulse;
+
+                        if (lyricsOn && d.word.length > 1) {
+                            // Lyric word debris
+                            ctx.fillStyle = `hsl(${d.hue},100%,70%)`;
+                            ctx.font = `bold ${(d.size * 2.5 + volume * 12) * DPR}px monospace`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.shadowColor = `hsl(${d.hue},100%,60%)`;
+                            ctx.shadowBlur = 8 + volume * 14;
+                            ctx.fillText(d.word, px, py);
+                        } else {
+                            // Asteroid dot
+                            ctx.fillStyle = `hsl(${d.hue},80%,65%)`;
+                            ctx.shadowColor = `hsl(${d.hue},100%,60%)`;
+                            ctx.shadowBlur = 6 + volume * 10;
+                            ctx.beginPath();
+                            ctx.arc(px, py, (d.size + volume * 6) * DPR, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    });
+
+                    // ── RIPPLE WAVES ──
+                    for (let ri = s4Ripples.length - 1; ri >= 0; ri--) {
+                        const rp = s4Ripples[ri];
+                        rp.t++;
+                        if (rp.t > rp.maxT) { s4Ripples.splice(ri, 1); continue; }
+                        const progress = rp.t / rp.maxT;
+                        const maxR = Math.min(w, h) * 0.55;
+                        for (let ring = 0; ring < 3; ring++) {
+                            const ringProgress = Math.max(0, progress - ring * 0.12);
+                            if (ringProgress <= 0) continue;
+                            const r = ringProgress * maxR;
+                            const alpha = (1 - ringProgress) * (0.5 - ring * 0.12);
+                            ctx.save();
+                            ctx.strokeStyle = `rgba(255,${60 + ring*60},${200 - ring*60},${alpha})`;
+                            ctx.lineWidth = (3 - ring) * DPR;
+                            ctx.shadowColor = 'rgba(255,0,200,0.4)';
+                            ctx.shadowBlur = 12;
+                            ctx.beginPath();
+                            ctx.arc(rp.x * w, rp.y * h, r, 0, Math.PI * 2);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+
+                    // ── CENTER REBELLION TEXT ──
+                    {
+                        const textAlpha = 0.06 + volume * 0.35;
+                        ctx.save();
+                        ctx.globalAlpha = textAlpha;
+                        ctx.fillStyle = `rgba(255,0,180,1)`;
+                        ctx.font = `bold ${Math.min(w,h) * 0.055}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(255,0,200,0.8)';
+                        ctx.shadowBlur = 20 + volume * 30;
+                        ctx.fillText('SOUND OVER SYSTEM', cx, cy - Math.min(w,h) * 0.06);
+                        ctx.fillStyle = `rgba(110,255,255,1)`;
+                        ctx.font = `bold ${Math.min(w,h) * 0.038}px monospace`;
+                        ctx.shadowColor = 'rgba(0,200,255,0.7)';
+                        ctx.fillText('RHYTHM OVER RULE', cx, cy + Math.min(w,h) * 0.04);
+                        ctx.restore();
+                    }
+
+                    // Reset context state
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    break;
+                    }
+                    case 'scene5': {
+                    // ── BACKGROUND: deep ascension atmosphere ──
+                    ctx.fillStyle = 'rgba(0,2,18,0.5)';
+                    ctx.fillRect(0, 0, w, h);
+
+                    // Rising light columns (beat-reactive)
+                    for (let col = 0; col < 7; col++) {
+                        const colX = w * (0.08 + col * 0.13);
+                        const colH = (h * 0.35 + volume * h * 0.45) * (0.6 + Math.sin(now / 400 + col) * 0.4);
+                        const colAlpha = 0.04 + volume * 0.18 + Math.sin(now / 300 + col) * 0.03;
+                        const colGrad = ctx.createLinearGradient(colX, h, colX, h - colH);
+                        colGrad.addColorStop(0, `rgba(0,255,156,${colAlpha})`);
+                        colGrad.addColorStop(0.5, `rgba(110,255,255,${colAlpha * 0.6})`);
+                        colGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = colGrad;
+                        ctx.fillRect(colX - w * 0.018, h - colH, w * 0.036, colH);
+                    }
+
+                    // ── HOLOGRAPHIC CLONE GRID (3×2, scroll-driven) ──
+                    const cloneProgress = scene5CloneProgress; // 0..1
+                    const cloneCount = Math.ceil(cloneProgress * 6);
+                    const clonePositions = [
+                        [0.18, 0.45], [0.5, 0.45], [0.82, 0.45],
+                        [0.18, 0.72], [0.5, 0.72], [0.82, 0.72]
+                    ];
+                    const rapLangs = ['ES', 'JP', '01', '✋', '···', 'EN'];
+                    const rapLines = [
+                        ['Soy el ritmo', 'del cosmos'],
+                        ['リズムは宇宙', 'の声だ'],
+                        ['01010010', '01000001'],
+                        ['🤟 🖐 ✌', '🤙 👊 🤜'],
+                        ['·· -- ·', '·- ·· ·'],
+                        ['I AM THE', 'SIGNAL']
+                    ];
+
+                    for (let ci = 0; ci < 6; ci++) {
+                        const [nx, ny] = clonePositions[ci];
+                        const cloneX = nx * w;
+                        const cloneY = ny * h;
+                        const cloneScale = Math.min(w, h) * 0.09;
+                        const isActive = ci < cloneCount;
+                        const fadeIn = isActive ? Math.min(1, (cloneProgress * 6 - ci) * 2) : 0;
+                        if (fadeIn <= 0) continue;
+
+                        ctx.save();
+                        ctx.globalAlpha = fadeIn * (0.55 + volume * 0.45);
+
+                        // Holographic glow aura
+                        const hue = 140 + ci * 40;
+                        const aura = ctx.createRadialGradient(cloneX, cloneY - cloneScale * 0.4, cloneScale * 0.05, cloneX, cloneY - cloneScale * 0.4, cloneScale * 1.2);
+                        aura.addColorStop(0, `hsla(${hue},100%,70%,0.12)`);
+                        aura.addColorStop(1, 'rgba(0,0,0,0)');
+                        ctx.fillStyle = aura;
+                        ctx.beginPath();
+                        ctx.ellipse(cloneX, cloneY - cloneScale * 0.4, cloneScale * 1.2, cloneScale * 1.2, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Clone silhouette (stick figure)
+                        const bob = Math.sin(now / 260 + ci * 1.1) * cloneScale * 0.05;
+                        ctx.strokeStyle = `hsla(${hue},100%,70%,${0.7 + volume * 0.3})`;
+                        ctx.fillStyle = `hsla(${hue},100%,70%,${0.6 + volume * 0.4})`;
+                        ctx.lineWidth = cloneScale * 0.04;
+                        ctx.lineCap = 'round';
+                        // Head
+                        ctx.beginPath();
+                        ctx.arc(cloneX, cloneY - cloneScale * 0.82 + bob, cloneScale * 0.12, 0, Math.PI * 2);
+                        ctx.fill();
+                        // Torso
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX, cloneY - cloneScale * 0.7 + bob);
+                        ctx.lineTo(cloneX, cloneY - cloneScale * 0.36);
+                        ctx.stroke();
+                        // Arms (rap pose)
+                        const armSwing = Math.sin(now / 280 + ci) * 0.15;
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX, cloneY - cloneScale * 0.58 + bob);
+                        ctx.lineTo(cloneX - cloneScale * (0.24 + armSwing), cloneY - cloneScale * (0.34 - armSwing * 0.4) + bob);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX, cloneY - cloneScale * 0.58 + bob);
+                        ctx.lineTo(cloneX + cloneScale * 0.28, cloneY - cloneScale * (0.66 + armSwing * 0.3) + bob);
+                        ctx.stroke();
+                        // Legs
+                        const legSwing = Math.sin(now / 360 + ci) * 0.1;
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX, cloneY - cloneScale * 0.36);
+                        ctx.lineTo(cloneX - cloneScale * (0.12 + legSwing), cloneY);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX, cloneY - cloneScale * 0.36);
+                        ctx.lineTo(cloneX + cloneScale * (0.12 - legSwing), cloneY);
+                        ctx.stroke();
+
+                        // Language label
+                        ctx.fillStyle = `hsla(${hue},100%,80%,0.9)`;
+                        ctx.font = `bold ${cloneScale * 0.18}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText(rapLangs[ci], cloneX, cloneY + cloneScale * 0.06);
+
+                        // Rap line (scrolling text above head)
+                        const lineIdx = Math.floor(now / 900 + ci) % 2;
+                        ctx.fillStyle = `hsla(${hue},80%,75%,${0.5 + volume * 0.5})`;
+                        ctx.font = `${cloneScale * 0.13}px monospace`;
+                        ctx.textBaseline = 'bottom';
+                        ctx.fillText(rapLines[ci][lineIdx], cloneX, cloneY - cloneScale * 0.96 + bob);
+
+                        // Holographic scan line effect
+                        const scanY = ((now / 600 + ci * 0.3) % 1) * cloneScale * 2 - cloneScale;
+                        ctx.strokeStyle = `hsla(${hue},100%,80%,0.18)`;
+                        ctx.lineWidth = 1.5 * DPR;
+                        ctx.beginPath();
+                        ctx.moveTo(cloneX - cloneScale * 0.6, cloneY - cloneScale * 0.9 + scanY);
+                        ctx.lineTo(cloneX + cloneScale * 0.6, cloneY - cloneScale * 0.9 + scanY);
+                        ctx.stroke();
+
+                        ctx.restore();
+                    }
+
+                    // ── CENTER ASCENSION TEXT (fades in at high scroll) ──
+                    if (cloneProgress > 0.7) {
+                        const textAlpha = (cloneProgress - 0.7) * 3.3 * (0.08 + volume * 0.4);
+                        ctx.save();
+                        ctx.globalAlpha = Math.min(1, textAlpha);
+                        ctx.fillStyle = 'rgba(0,255,156,1)';
+                        ctx.font = `bold ${Math.min(w,h) * 0.042}px monospace`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(0,255,156,0.8)';
+                        ctx.shadowBlur = 18 + volume * 28;
+                        ctx.fillText('THE ASCENSION', cx, h * 0.12);
+                        ctx.restore();
+                    }
+
+                    // Reset context state
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
+                    ctx.shadowBlur = 0;
+                    break;
+                    }
+                    case 'scene6':
+                    ctx.fillStyle = `rgba(0, 15, 30, 0.4)`;
+                    ctx.fillRect(0, 0, w, h);
+                    break;
+                    }
+                }
+
+                if (volume > 0.18) {
+                    ctx.fillStyle = `rgba(255,255,255,${0.02 + volume*0.6})`;
+                    for (let i = 0; i < 4; i++) {
+                    ctx.fillRect(Math.random() * w, Math.random() * h, 2 * DPR, 2 * DPR);
+                    }
+                }
+
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        }
+
+        canvases.forEach(c => {
+            try {
+                const mode = c.dataset.mode || 'scene';
+                animateCanvas(c, mode);
+            } catch (e) {
+                console.error('Canvas init error', e);
+            }
+        });
+
+        // ----
+        // Downloadable file generation (unchanged)
+        // ----
+        function downloadHTMLPackage() {
+            const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+            const blob = new Blob([html], {
+                type: 'text/html'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cosmic_experience.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        function downloadShotChartTXT() {
+            const txt = [
+                'COSMIC EXPERIENCE — Shot Chart & Cue Map',
+                'Generated: ' + new Date().toLocaleString(),
+                '',
+                'HOME / Launch Deck:',
+                '- Full-width teaser loop (canvas procedural)',
+                '- CTA: Enter -> scene1',
+                '',
+                'SCENE 1 — The Calm Before the Signal:',
+                '- Slow heartbeat kick pattern (0:00 onward)',
+                '- Visual: Neon cart barn fog, drone path',
+                '- Cue: Bass hit -> sky flash',
+                '',
+                'SCENE 2 — The Pull-Over:',
+                '- Snare/hook pattern; sirens in L/R channels',
+                '- Lighting: Red/Blue strobe (scroll intensity adjustable)',
+                '',
+                'SCENE 3 — The Interrogation Chamber:',
+                '- Gavel thump hits on slow beats; orbit camera 360°',
+                '',
+                'SCENE 4 — The Cosmic Rebellion:',
+                '- Bass shocks & debris lyric paths; lyrics togglable',
+                '',
+                'SCENE 5 — The Ascension:',
+                '- Holographic clones rap on scroll; final "IM AI" moment',
+                '',
+                'SCENE 6 — Credits:',
+                '- Credits roll + Easter egg hidden track triggers',
+                '',
+                'NOTES:',
+                '- This text file is a simplified cue map. For production PDFs, integrate DAW stems, timecodes, and shot boards.',
+                ''
+            ].join('\\n');
+            const blob = new Blob([txt], {
+                type: 'text/plain'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'shot_chart_and_cue_map.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        // Hook download buttons
+        document.getElementById('downloadHtml').addEventListener('click', downloadHTMLPackage);
+        document.getElementById('downloadShot').addEventListener('click', downloadShotChartTXT);
+        document.getElementById('openShotChart').addEventListener('click', () => {
+            const txt = [
+                'Shot Chart • Cue Map (Preview)',
+                '',
+                '• Scene1: Drone path — slow 2-bar intro; sky flash on bass',
+                '• Scene2: Cars descend — snare-driven hook; strobe L/R',
+                '• Scene3: Court orbit — gavel thumps synchronize with camera cuts',
+                '• Scene4: Rebellion — debris carries lyric words; user taps ripple',
+                '• Scene5: Ascension — clone grid; IM AI final glitch',
+                '• Scene6: Credits — unlock hidden track by clicking all aliens'
+            ].join('\\n');
+            document.getElementById('popupContent').textContent = txt;
+            document.getElementById('popupShot').classList.add('open');
+            document.getElementById('popupShot').setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('closePopup').addEventListener('click', () => {
+            document.getElementById('popupShot').classList.remove('open');
+            document.getElementById('popupShot').setAttribute('aria-hidden', 'true');
+        });
+
+        // User docs modal
+        document.getElementById('openDocs').addEventListener('click', () => {
+            document.getElementById('userDocs').classList.add('open');
+            document.getElementById('userDocs').setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('closeDocs').addEventListener('click', () => {
+            document.getElementById('userDocs').classList.remove('open');
+            document.getElementById('userDocs').setAttribute('aria-hidden', 'true');
+        });
+
+        // Close popup if clicking outside
+        window.addEventListener('click', (e) => {
+            const p = document.getElementById('popupShot');
+            if (p.classList.contains('open') && !p.contains(e.target) && !e.target.matches('#openShotChart')) {
+                p.classList.remove('open');
+                p.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'h' || e.key === 'H') location.hash = '#home';
+            if ('123456'.includes(e.key)) location.hash = '#scene' + e.key;
+            if (e.key === 'd' || e.key === 'D') downloadHTMLPackage();
+        });
+
+        // Accessibility: allow tab navigation of nav links and focus outline
+        document.querySelectorAll('a,button').forEach(x => x.setAttribute('tabindex', '0'));
+
+        // Micro-interactions: show play/suspend state if user switches tabs
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && audioCtx && audioCtx.state === 'running') {
+                audioCtx.suspend();
+                audioStatusEl.textContent = 'Audio: suspended (tab hidden)';
+            } else if (!document.hidden && audioCtx && audioCtx.state === 'suspended' && globalPlaying) {
+                audioCtx.resume();
+                audioStatusEl.textContent = 'Audio: resumed';
+            }
+        });
+
+        // ----
+        // Radial nav behavior
+        // ----
+        const navOrb = document.getElementById('navOrb');
+        const orbBtn = document.getElementById('orbBtn');
+        const radialMenu = document.getElementById('radialMenu');
+        const radialItems = Array.from(radialMenu.querySelectorAll('.radial-item'));
+
+        // compute and position radial items in a circle
+        function positionRadialItems() {
+            const n = radialItems.length;
+            const radius = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--radial-radius')) || 140;
+            radialItems.forEach((el, i) => {
+                const angleDeg = -90 + (i * 360 / n); // start at top (-90deg)
+                el.style.transform = `rotate(${angleDeg}deg) translate(${radius}px) rotate(${-angleDeg}deg)`;
+                // set title attribute for better a11y
+                const label = el.getAttribute('data-label') || el.textContent || el.href;
+                el.setAttribute('title', label.trim());
+            });
+        }
+
+        // toggle radial menu
+        function openRadialMenu() {
+            navOrb.classList.add('open');
+            orbBtn.setAttribute('aria-expanded', 'true');
+            radialMenu.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeRadialMenu() {
+            navOrb.classList.remove('open');
+            orbBtn.setAttribute('aria-expanded', 'false');
+            radialMenu.setAttribute('aria-hidden', 'true');
+        }
+        orbBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navOrb.classList.contains('open')) closeRadialMenu();
+            else openRadialMenu();
+        });
+
+        // close if clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navOrb.contains(e.target)) closeRadialMenu();
+        });
+
+        // attach click handlers to items (close menu & navigate)
+        radialItems.forEach(item => {
+            item.addEventListener('click', (ev) => {
+                ev.preventDefault();
+                const href = item.getAttribute('href');
+                closeRadialMenu();
+                // small delay so click feels like launch
+                setTimeout(() => {
+                    location.hash = href;
+                }, 80);
+            });
+        });
+
+        // highlight active radial item
+        function markRadialActive(hash) {
+            radialItems.forEach(item => {
+                if (item.getAttribute('href') === hash) item.classList.add('active');
+                else item.classList.remove('active');
+            });
+        }
+
+        // initialize radial positions on load & resize
+        window.addEventListener('load', () => {
+            positionRadialItems();
+            markRadialActive(location.hash || '#home');
+        });
+        window.addEventListener('resize', () => positionRadialItems());
+
+        // ensure radial closes on navigation via keyboard shortcuts
+        window.addEventListener('hashchange', () => {
+            showSceneByHash();
+            closeRadialMenu();
+            markRadialActive(location.hash || '#home');
+        });
+
+        // End of JS engine
+    </script>
+
+
+</body>
+
+</html>
